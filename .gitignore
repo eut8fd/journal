@@ -1,0 +1,5 @@
+# Коды учеников, родителей и пароли преподавателей — только у владельца сайта, не в репозитории
+private/
+build/accounts.json
+build/accounts_plain.json
+*.zip

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнал 26-DCPS-02</title>
+<meta name="claude:search" content="Электронный журнал учебной группы колледжа: лендинг, расписание по неделям, предметы, журнал оценок и посещаемости, курс с лекциями, заданиями и файлами по датам, личный кабинет студента со входом, отметками о сдаче, достижениями и настроением группы. Яркий индиго-интерфейс со светлой и тёмной темой и настройкой размера шрифта, похожий на школьный дневник или LMS.">
+<script>try{const t=localStorage.getItem('dc02-theme');if(t)document.documentElement.dataset.theme=t;const f=+localStorage.getItem('dc02-fs');if(f)document.documentElement.style.fontSize=(16*f)+'px'}catch(e){}</script>
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5fb,#0e1018);--card:light-dark(#ffffff,#171a26);--ink:light-dark(#141726,#eceef6);--mut:light-dark(#61677a,#a0a6b8);--bd:light-dark(#e3e5ef,#2a2f42);
+--ac:light-dark(#00579f,#7db3ff);--acs:#004682;--ac2:light-dark(#e6f0fa,#14263f);--band:light-dark(#004682,#0b2446);--band2:light-dark(#003566,#081a33);--sun:#facc15;
+--lec:#2563eb;--pra:#16a34a;--fiz:#ea580c;--srop:#0d9488;--men:#ca8a04;--zan:#64748b;
+--g5:#16a34a;--g4:#2563eb;--g3:#d97706;--g2:#dc2626;--r:1rem}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Unbounded,Manrope,system-ui,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.08;margin:0 0 .8rem;font-weight:800}
+h2{font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.15;margin:0 0 1rem;font-weight:700}
+h3{font-size:1.06rem;line-height:1.25;margin:0 0 .4rem;font-weight:700}
+p{margin:0 0 .8rem}
+a{color:var(--ac)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 1rem}
+.scroll{overflow-x:auto}
+.mut{color:var(--mut)}.sm{font-size:.875rem}.xs{font-size:.8125rem}
+/* buttons: one shape everywhere */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:0 1.1rem;border-radius:.75rem;border:1px solid var(--bd);background:var(--card);color:var(--ink);font-weight:700;font-size:.95rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;text-align:center;vertical-align:middle}
+.btn:hover{border-color:var(--ac)}
+.btn.pri{background:var(--acs);border-color:var(--acs);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.lite{background:#fff;border-color:#fff;color:#004682}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.btn.sq{width:2.75rem;padding:0}
+.btn:disabled{opacity:.4;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+select,input[type=text],input[type=password],textarea{min-height:2.75rem;border:1px solid var(--bd);background:var(--card);border-radius:.75rem;padding:.5rem .8rem;font-size:1rem;line-height:1.3}
+select{padding-right:2rem}
+textarea{width:100%;min-height:6rem}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.8rem}
+label>select,label>input{display:block;width:100%;margin-top:.35rem;font-weight:500}
+/* header */
+header.top{background:var(--band);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:.75rem;min-height:4rem}
+.logo{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-weight:800;line-height:1.1;margin-right:auto}
+.logo svg{flex:none}
+.logo small{display:block;font-weight:500;opacity:.8;font-size:.78rem}
+.tools{display:flex;gap:.4rem;align-items:center}
+.tools .btn{background:rgba(255,255,255,.12);border-color:transparent;color:#fff;min-height:2.5rem;font-size:.9rem}
+.tools .btn.sq{width:2.5rem}
+.tools .btn:hover{background:rgba(255,255,255,.22)}
+.tools .btn.me{background:#fff;color:#004682}
+nav.tabs{display:flex;gap:.25rem;overflow-x:auto;padding:0 0 .6rem;scrollbar-width:none}
+nav.tabs a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:2.6rem;padding:0 1rem;border-radius:.7rem;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;opacity:.82;line-height:1}
+nav.tabs a:hover{opacity:1;background:rgba(255,255,255,.1)}
+nav.tabs a.on{background:#fff;color:#004682;opacity:1}
+@media(max-width:640px){.logo small{display:none}.tools .hide-s{display:none}}
+/* hero */
+.hero{background:var(--band);color:#fff;position:relative;overflow:hidden;padding:2.2rem 0 2.6rem}
+.hero .deco{position:absolute;inset:0;pointer-events:none}
+.hero .wrap{position:relative}
+.hero p{opacity:.9;max-width:62ch;font-size:1.06rem}
+.hero .tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.14);border-radius:999px;padding:.35rem .9rem;font-weight:700;font-size:.85rem;margin-bottom:1rem}
+.hero .tag i{width:.5rem;height:.5rem;border-radius:50%;background:var(--sun)}
+.hgrid{display:grid;gap:2rem;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.hgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.hl{color:var(--sun)}
+.stage{position:relative;padding:1rem 0}
+.phone{background:var(--card);color:var(--ink);border-radius:1.4rem;padding:1.1rem;box-shadow:0 30px 60px -20px rgba(10,8,60,.55);position:relative;z-index:1}
+.phone .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
+.mini{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:.6rem;align-items:center;padding:.55rem .7rem;border-radius:.8rem;background:var(--bg);margin-bottom:.45rem;border-left:4px solid var(--c)}
+.mini b{font-size:.95rem}.mini span{display:block;font-size:.8rem;color:var(--mut)}
+.float{position:absolute;z-index:2;background:var(--card);color:var(--ink);border-radius:1rem;padding:.6rem .9rem;box-shadow:0 14px 30px -10px rgba(10,8,60,.5);font-weight:800;font-size:.9rem;display:flex;align-items:center;gap:.6rem}
+.float.f1{top:-.4rem;right:-.4rem;transform:rotate(3deg)}
+.float.f2{bottom:-.6rem;left:-.8rem;transform:rotate(-3deg)}
+.ring{--p:50;--c:var(--acs);width:3.2rem;height:3.2rem;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--bd) 0);display:grid;place-items:center;flex:none}
+.ring::after{content:attr(data-v);display:grid;place-items:center;width:76%;height:76%;border-radius:50%;background:var(--card);font-size:.78rem;font-weight:800;color:var(--ink)}
+.ring.big{width:9rem;height:9rem}.ring.big::after{font-size:1.9rem;font-family:Unbounded,sans-serif}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.75rem;margin-top:1.6rem}
+.kpi{background:rgba(255,255,255,.12);border-radius:1rem;padding:.9rem 1rem}
+.kpi b{display:block;font-family:Unbounded,sans-serif;font-size:1.7rem;line-height:1.1}
+.kpi span{font-size:.85rem;opacity:.88}
+/* layout */
+main{padding:2rem 0 3rem}
+section.blk{margin-top:2.6rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.grid.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.split{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:1.1rem;padding:1.2rem}
+.card>h2{font-size:1.2rem}
+.ptitle{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end;justify-content:space-between;margin-bottom:1.2rem}
+.ptitle h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.ctrl{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+/* features */
+.feat{display:flex;flex-direction:column;gap:.5rem;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.feat:hover{transform:translateY(-3px);border-color:var(--ac)}
+.ico{width:2.8rem;height:2.8rem;border-radius:.8rem;display:grid;place-items:center;background:var(--c);color:#fff}
+.ico svg{width:1.4rem;height:1.4rem}
+/* rank */
+.rk{display:grid;grid-template-columns:1.6rem minmax(0,1fr) 3.2rem;gap:.6rem;align-items:center;padding:.4rem 0;text-decoration:none;color:inherit}
+.rk:hover .nm{color:var(--ac)}
+.rk .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .v{text-align:right;font-weight:800}
+.track{height:.5rem;background:var(--bd);border-radius:.3rem;overflow:hidden;margin-top:.25rem}
+.track i{display:block;height:100%;border-radius:.3rem}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;align-items:end;margin-bottom:1rem}
+.pod{text-align:center;text-decoration:none;color:inherit}
+.pod .av{width:3.4rem;height:3.4rem;border-radius:50%;margin:0 auto .4rem;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c);font-size:1.1rem}
+.pod .st{border-radius:.8rem .8rem 0 0;background:var(--ac2);display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:1.4rem;color:var(--ac)}
+.pod .nm{font-weight:700;font-size:.85rem;line-height:1.2;min-height:2.1rem}
+/* pills, grades */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;border-radius:999px;padding:.2rem .7rem;font-size:.8rem;font-weight:800;line-height:1.3;white-space:nowrap}
+.gb5{background:color-mix(in srgb,var(--g5) 15%,transparent);color:var(--g5)}
+.gb4{background:color-mix(in srgb,var(--g4) 15%,transparent);color:var(--g4)}
+.gb3{background:color-mix(in srgb,var(--g3) 17%,transparent);color:var(--g3)}
+.gb2{background:color-mix(in srgb,var(--g2) 15%,transparent);color:var(--g2)}
+.legend{display:flex;gap:.4rem;flex-wrap:wrap}
+.legend span{font-size:.8rem;border-radius:999px;padding:.2rem .7rem;border:1px solid var(--bd);display:inline-flex;align-items:center;gap:.4rem;line-height:1.3}
+.legend i{width:.55rem;height:.55rem;border-radius:50%;background:var(--c)}
+/* lessons */
+.les{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.8rem;padding:.7rem .8rem;border:1px solid var(--bd);border-left:4px solid var(--c);background:var(--card);border-radius:.8rem;margin-bottom:.5rem;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit}
+.les:hover{border-color:var(--ac);border-left-color:var(--c)}
+.les .tm b{display:block;font-size:1rem}.les .tm span{display:block;font-size:.78rem;color:var(--mut)}
+.les .nm{font-weight:700;line-height:1.3}
+.les .mt{display:flex;flex-wrap:wrap;gap:.15rem .7rem;font-size:.8rem;color:var(--mut);margin-top:.2rem}
+.les .ty{color:var(--c);font-weight:800}
+.les .tp{font-size:.82rem;color:var(--ac);font-weight:700;margin-top:.25rem}
+.days{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.day h3{font-family:Manrope,sans-serif;font-size:1rem;display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.6rem}
+.day.today h3{color:var(--ac)}
+.empty{color:var(--mut);font-size:.9rem;padding:.6rem 0}
+/* table */
+table{border-collapse:collapse;width:100%;font-size:.875rem}
+th,td{border-bottom:1px solid var(--bd);padding:.45rem .4rem;text-align:center;white-space:nowrap;vertical-align:middle}
+th{font-size:.75rem;color:var(--mut);font-weight:800}
+td.n,th.n{text-align:left;position:sticky;left:0;background:var(--card);z-index:1;font-weight:700}
+.dh{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:2.6rem;min-height:2.4rem;border-radius:.5rem;border:1px solid var(--bd);background:var(--card);font-size:.72rem;line-height:1.2;cursor:pointer;font-weight:700;color:var(--ink)}
+.c-n{color:var(--g2);font-weight:800}.c-o{color:var(--srop);font-weight:800}.c-low{color:var(--g2)}
+/* subject row */
+.subj{display:grid;grid-template-columns:minmax(0,1fr) 3.4rem 6.4rem;gap:.7rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--bd)}
+.subj:last-child{border:0}
+.subj .v{font-weight:800;text-align:right}
+/* tips, badges */
+.tip{padding:.8rem 1rem;border-radius:.9rem;background:var(--ac2);margin-bottom:.5rem;font-size:.95rem}
+.tip.bad{background:color-mix(in srgb,var(--g2) 11%,transparent)}
+.tip.ok{background:color-mix(in srgb,var(--g5) 12%,transparent)}
+.badges{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr))}
+.badge{border:1px solid var(--bd);border-radius:1rem;padding:.8rem;text-align:center}
+.badge .bi{font-size:1.8rem;line-height:1;margin-bottom:.3rem}
+.badge b{display:block;font-size:.85rem;line-height:1.25}
+.badge span{font-size:.75rem;color:var(--mut)}
+.badge.off{opacity:.45;filter:grayscale(1)}
+.lvl{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+/* mood */
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}
+.mood{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;min-height:5rem;border:1px solid var(--bd);border-radius:1rem;background:var(--card);cursor:pointer;font-weight:700;font-size:.78rem;line-height:1.2;padding:.4rem}
+.mood .e{font-size:1.7rem;line-height:1}
+.mood.on{border-color:var(--ac);background:var(--ac2);color:var(--ac)}
+.mbar{display:grid;grid-template-columns:2rem minmax(0,1fr) 2.2rem;gap:.5rem;align-items:center;margin-top:.4rem;font-size:.9rem}
+/* course */
+.chips{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1rem;scrollbar-width:thin}
+.chip{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:0 1rem;border-radius:999px;border:1px solid var(--bd);background:var(--card);font-weight:700;font-size:.9rem;cursor:pointer;line-height:1;white-space:nowrap}
+.chip.on{background:var(--acs);border-color:var(--acs);color:#fff}
+.tl{position:relative;padding-left:1.4rem}
+.tl::before{content:"";position:absolute;left:.4rem;top:.4rem;bottom:.4rem;width:2px;background:var(--bd)}
+.tli{position:relative;margin-bottom:1rem}
+.tli::before{content:"";position:absolute;left:-1.3rem;top:1.25rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.tli .card{border-left:4px solid var(--c)}
+.tli .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.3rem}
+.formula{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.formula span{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--ac2);color:var(--ac);border-radius:.5rem;padding:.2rem .6rem;font-size:.85rem;font-weight:700}
+.files{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.file{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;padding:0 .8rem;border-radius:.6rem;border:1px solid var(--bd);font-size:.85rem;font-weight:700;text-decoration:none;color:var(--ink);background:var(--bg);line-height:1}
+.file i{font-style:normal;font-size:.68rem;font-weight:800;color:#fff;background:var(--c,#64748b);border-radius:.3rem;padding:.2rem .35rem}
+a.file:hover{border-color:var(--ac)}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:.75rem;overflow:hidden}
+.seg button{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:0 .85rem;border:0;background:var(--card);font-weight:700;font-size:.85rem;cursor:pointer;line-height:1;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--bd)}
+.seg button.on[data-s=todo]{background:color-mix(in srgb,var(--g2) 14%,var(--card));color:var(--g2)}
+.seg button.on[data-s=work]{background:color-mix(in srgb,var(--g3) 16%,var(--card));color:var(--g3)}
+.seg button.on[data-s=done]{background:color-mix(in srgb,var(--g5) 15%,var(--card));color:var(--g5)}
+details.more summary{cursor:pointer;font-weight:700;color:var(--ac);min-height:2.4rem;display:flex;align-items:center}
+ol.q{margin:.3rem 0 .6rem;padding-left:1.2rem}
+.prog{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+/* dialog */
+dialog{border:0;border-radius:1.3rem;padding:0;max-width:40rem;width:calc(100% - 1.5rem);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,12,40,.6)}
+.dlg{padding:1.3rem}
+.x{float:right;margin:-.3rem -.3rem .5rem .5rem}
+/* v4 */
+.seg button.on:not([data-s]){background:var(--ac2);color:var(--ac)}
+.sg{table-layout:fixed;min-width:60rem;font-size:.85rem}
+.sg th,.sg td{white-space:normal;vertical-align:top;padding:.35rem;text-align:left}
+.sg th{text-align:center;font-weight:600}
+.sg td.n,.sg th.n{width:6.6rem}
+.sg .td{background:var(--ac2)}
+.sl{display:flex;flex-direction:column;gap:.15rem;width:100%;min-height:4.8rem;text-align:left;border:0;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 11%,var(--card));border-radius:.6rem;padding:.45rem .55rem;cursor:pointer;font:inherit;color:inherit}
+.sl:hover{outline:2px solid var(--c)}
+.sl b{font-size:.84rem;line-height:1.2}.sl span{font-size:.72rem;color:var(--mut);line-height:1.25}
+.sl .ty{color:var(--c);font-weight:800}
+.sl.dim{opacity:.22}
+.gap{font-size:.78rem;color:var(--mut);text-align:center;margin:.1rem 0 .5rem;font-weight:700}
+.nowbar{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:center;margin-bottom:1.2rem;border-left:4px solid var(--g5)}
+.nowbar .k{font-size:.75rem;font-weight:800;color:var(--mut);text-transform:none}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--bd);text-align:left;width:100%;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;cursor:pointer}
+.dl:last-child{border-bottom:0}
+.trk{display:flex;gap:.8rem;align-items:center;text-decoration:none;color:inherit;cursor:pointer;text-align:left;font:inherit;width:100%}
+.ros td,.ros th{text-align:left}
+.ros input{width:5rem;min-height:2.5rem;text-align:center}
+.tbadge{display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.6rem;border-radius:50%;background:var(--ac2);color:var(--ac);font-weight:800;font-size:.8rem}
+/* v5 */
+.ring.mid{width:5.5rem;height:5.5rem}.ring.mid::after{font-size:1.2rem;font-family:Unbounded,sans-serif}
+.lnk{background:none;border:0;padding:.3rem 0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:2rem}
+.lnk:hover{color:var(--ac);text-decoration:underline}
+.jc{background:none;border:0;font:inherit;color:inherit;cursor:pointer;min-width:2.4rem;min-height:2.2rem;border-radius:.4rem}
+.jc:hover{background:var(--ac2);outline:1px solid var(--ac)}
+.cal{width:auto;border-collapse:separate;border-spacing:.25rem}.cal th,.cal td{border:0;padding:0;font-size:.75rem}
+.cd{display:block;width:1.5rem;height:1.5rem;border-radius:.35rem}
+.bars{display:flex;align-items:flex-end;gap:.3rem;height:11rem;padding-top:1rem}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:.2rem;min-width:1.2rem}
+.bcol i{display:block;width:100%;border-radius:.35rem .35rem 0 0}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.8rem}
+.wk div{background:var(--bg);border-radius:.8rem;padding:.7rem}
+.wk b{display:block;font-family:Unbounded,sans-serif;font-size:1.4rem}.wk span{font-size:.8rem;color:var(--mut)}
+footer{background:var(--band2);color:#fff;margin-top:2rem}
+footer .wrap{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));padding-top:2rem;padding-bottom:2rem}
+footer a{color:#fff;opacity:.85;text-decoration:none;display:block;padding:.2rem 0}
+footer p{opacity:.8;font-size:.85rem}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media(max-width:600px){table{font-size:.8rem}.subj{grid-template-columns:minmax(0,1fr) 3rem 5.6rem}.moods .mood{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="bar">
+   <a class="logo" href="#home" aria-label="На главную">
+    <img src="data:image/png;base64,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" width="44" height="44" alt="Digital College" style="border-radius:10px;background:#fff;flex:none">
+    <span>Digital College<small>Электронный журнал · 26-DCPS-02</small></span>
+   </a>
+   <div class="tools">
+    <button class="btn sq hide-s" id="fsm" aria-label="Уменьшить шрифт" title="Уменьшить шрифт">A−</button>
+    <button class="btn sq hide-s" id="fsp" aria-label="Увеличить шрифт" title="Увеличить шрифт">A+</button>
+    <button class="btn sq" id="thm" aria-label="Сменить тему" title="Светлая / тёмная тема"></button>
+    <button class="btn" id="login">Войти</button>
+   </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+ </div>
+</header>
+<div id="app"></div>
+<footer>
+ <div class="wrap">
+  <div><b class="disp">Digital College</b><p style="margin-top:.5rem">Электронный журнал группы 26-DCPS-02 · 1 курс · 1 семестр 2026/27.</p></div>
+  <div><b>Разделы</b><a href="#schedule">Расписание</a><a href="#subjects">Предметы</a><a href="#course">Лекции и задания</a><a href="#me">Кабинет студента</a><a href="#parent">Для родителей</a><a href="#teacher">Для преподавателей</a></div>
+  <div><b>О данных</b><p style="margin-top:.5rem">Расписание — из расписания 1 курса. Список группы — из ведомости. Баллы, посещаемость и материалы тестовые. Вход студентов — по личным кодам, преподавателей — по логину и паролю. В демо-версии отметки хранятся в этом браузере.</p></div>
+ </div>
+</footer>
+<dialog id="dlg"><div class="dlg" id="dlgb"></div></dialog>
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<script>
+{
+__DATA__
+const PHYS=__PHYS__;
+const TC={"Лекция":"--lec","Занятие":"--zan","Практика":"--pra","СРОП":"--srop","Ментор":"--men","Физкультура":"--fiz"};
+const DN=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+const MON=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+const WEEKS=18,PIN='2602';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const wd=(w,d)=>new Date(2026,7,31+(w-1)*7+d);
+const fd=d=>d.getDate()+' '+MON[d.getMonth()];
+const same=(a,b)=>a.getFullYear()==b.getFullYear()&&a.getMonth()==b.getMonth()&&a.getDate()==b.getDate();
+const NOW=new Date();const TODAY=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate());
+const curWeek=()=>Math.min(WEEKS,Math.max(1,Math.floor((TODAY-wd(1,0))/864e5/7)+1));
+const pl=(n,f)=>{const a=Math.abs(n)%100,b=a%10;return n+' '+(a>10&&a<20?f[2]:b>1&&b<5?f[1]:b==1?f[0]:f[2])};
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function rnd(seed){let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function grade(p){p=Math.round(p);return p>=90?{g:5,t:'отлично'}:p>=70?{g:4,t:'хорошо'}:p>=50?{g:3,t:'удовлетворительно'}:{g:2,t:'неудовлетворительно'}}
+const col=p=>'var(--g'+grade(p).g+')';
+const gpill=p=>{const g=grade(p);return '<span class="pill gb'+g.g+'">«'+g.g+'» '+g.t+'</span>'};
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
+const AVC=['#4f46e5','#0d9488','#ea580c','#2563eb','#ca8a04','#9333ea','#16a34a','#db2777'];
+const ICO={cal:'<path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/>'};
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg>';
+
+/* lessons */
+const BASE=RAW.split('\n').map(l=>{const [d,p,t,s,ty,r,tc,w,tg]=l.split('|');return{d:+d,p:+p,t:t.split(' '),s,ty,r,tc,w:w.split('.').map(Number),tg}});
+const ALL=[];
+for(let w=1;w<=WEEKS;w++)BASE.forEach(b=>{if(b.w.includes(w))ALL.push({...b,wk:w,date:wd(w,b.d),id:'w'+w+'d'+b.d+'p'+b.p+'-'+hash(b.s)%1000})});
+ALL.sort((a,b)=>a.date-b.date||a.p-b.p);
+const cnt={},tot={};ALL.forEach(x=>tot[x.s]=(tot[x.s]||0)+1);
+ALL.forEach(x=>{cnt[x.s]=(cnt[x.s]||0)+1;x.n=cnt[x.s];const tp=x.s==='Физика'?PHYS.map(p=>p[0]):(TOP[x.s]||['Тема занятия']);const per=Math.ceil(tot[x.s]/tp.length);x.part=(x.n-1)%per+1;x.ti=Math.min(tp.length-1,Math.floor((x.n-1)/per));x.topic=tp[x.ti]+(per>1?', часть '+x.part:'');x.due=new Date(x.date.getFullYear(),x.date.getMonth(),x.date.getDate()+7);x.graded=x.ty!=='Лекция'});
+const PAST=ALL.filter(x=>x.date<=TODAY);
+const SUBJ=[...new Set(ALL.map(x=>x.s))].sort((a,b)=>a.localeCompare(b,'ru'));
+const short=s=>s.replace('Начальная военная и технологическая подготовка','НВТП').replace('Казахский язык и литература','Казахский язык').replace('Учебная практика','Уч. практика');
+const room=x=>/^\d/.test(x.r)?'ауд. '+x.r:esc(x.r);
+
+/* generated journal: overall % per student matches the ведомость */
+const REC=STUD.map(([name,target],si)=>{
+ const r=rnd('st'+si);const absP=target===0?0.88:0.04+(100-target)/100*0.22;
+ const subjK={};SUBJ.forEach(s=>subjK[s]=0.82+r()*0.36);
+ const recs={};let sum=0,cg=0;
+ PAST.forEach(x=>{const rr=rnd(si+x.id);const abs=rr()<absP;const made=abs&&x.graded&&target>0&&rr()<(target>60?0.55:0.2);
+  const raw=x.graded&&(!abs||made)?Math.max(0.2,subjK[x.s]*(1+(rr()+rr()+rr()-1.5)*0.22)):0;
+  recs[x.id]={a:abs?'n':'p',made,raw};if(x.graded){sum+=raw;cg++}});
+ let k=sum?target/(sum/cg):0;
+ const apply=()=>PAST.forEach(x=>{const o=recs[x.id];o.s=x.graded?(o.a==='n'&&!o.made?0:Math.min(100,Math.round(o.raw*k))):null});
+ const ov=()=>{const ps={};PAST.forEach(x=>{if(!x.graded)return;const q=ps[x.s]||(ps[x.s]=[0,0]);q[0]+=recs[x.id].s;q[1]++});const v=Object.values(ps);return v.reduce((a,b)=>a+b[0]/b[1],0)/v.length};
+ apply();for(let it=0;it<6&&target>0;it++){const o=ov();if(Math.abs(o-target)<0.3)break;k*=target/o;apply()}
+ return recs});
+
+/* storage */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let STAT=LS.get('dc02-status',{});
+{const old=LS.get('dc02-subs',null);if(old){for(const k in old)if(!STAT[k])STAT[k]='done';LS.set('dc02-status',STAT);try{localStorage.removeItem('dc02-subs')}catch(e){}}}
+let EXTRA=LS.get('dc02-extra',{});let MOOD=LS.get('dc02-mood',{});
+const ACC=__ACC__;
+let AUTH=LS.get('dc02-auth',null);try{localStorage.removeItem('dc02-user')}catch(e){}
+let USER=-1,TEACH=null,PARENT=-1;
+function applyAuth(){USER=-1;TEACH=null;PARENT=-1;if(AUTH&&AUTH.r==='p'&&AUTH.i>=0&&AUTH.i<STUD.length)PARENT=AUTH.i;if(AUTH&&AUTH.r==='s'&&AUTH.i>=0&&AUTH.i<STUD.length)USER=AUTH.i;if(AUTH&&AUTH.r==='t')TEACH=ACC.teachers.find(t=>t.login===AUTH.l)||null;if(!TEACH&&USER<0&&PARENT<0)AUTH=null}
+applyAuth();
+let EDIT=LS.get('dc02-edits',{});
+function applyEdits(){for(const k in EDIT){const [si,id]=k.split('|');const o=REC[+si]&&REC[+si][id];if(!o)continue;const e=EDIT[k];o.a=e.a;o.s=e.s==null?(e.a==='n'?0:o.s):e.s;o.made=e.a==='n'&&o.s>0;o.ed=1}}
+applyEdits();
+const canT=s=>!!TEACH&&(TEACH.subj.includes('*')||TEACH.subj.includes(s));
+function setEdit(si,id,a,s){const x=ALL.find(z=>z.id===id);const o=REC[si][id];const e={a:a||o.a,s:s===undefined?(x.graded?o.s:null):s};if(x.graded&&e.s!=null)e.s=Math.max(0,Math.min(100,Math.round(e.s)));EDIT[si+'|'+id]=e;LS.set('dc02-edits',EDIT);applyEdits()}
+const needs=(si,x)=>{const o=REC[si][x.id];return o.a==='n'&&!o.made};
+function status(si,x){const k=si+'|'+x.id;if(STAT[k])return STAT[k];const o=REC[si][x.id];if(!o)return'todo';return needs(si,x)?'todo':'done'}
+
+function stats(si){
+ const rec=REC[si];const per={};let pres=0,tot=0;const debts=[];
+ PAST.forEach(x=>{const o=rec[x.id];tot++;if(o.a==='p')pres++;
+  const q=per[x.s]||(per[x.s]={sum:0,n:0,abs:0,les:0});q.les++;if(o.a==='n')q.abs++;
+  if(x.graded){q.sum+=o.s;q.n++}
+  if(needs(si,x)&&status(si,x)!=='done')debts.push(x)});
+ const subs=SUBJ.filter(s=>per[s]&&per[s].n).map(s=>{const q=per[s];return{s,p:q.sum/q.n,n:q.n,abs:q.abs,les:q.les}});
+ const overall=subs.length?subs.reduce((a,b)=>a+b.p,0)/subs.length:0;
+ const done=PAST.filter(x=>needs(si,x)&&status(si,x)==='done').length;
+ return{subs,overall,att:tot?pres/tot*100:100,abs:tot-pres,tot,debts,done}
+}
+const ALLS=()=>STUD.map((s,i)=>({i,name:s[0],...stats(i)}));
+
+/* motivation */
+const LV=['Новичок','Стажёр','Джун','Мидл','Сеньор','Тимлид','Легенда'];
+function level(si,S){const xp=Math.round(S.overall*12+S.att*4+S.done*25);const lv=Math.min(LV.length-1,Math.floor(xp/400));return{xp,lv,name:LV[lv],next:lv<LV.length-1?(lv+1)*400:null,from:lv*400}}
+function badges(si,S){
+ const wk=PAST.filter(x=>x.wk===curWeek()-1);const wkOk=wk.length&&wk.every(x=>REC[si][x.id].a==='p');
+ const early=PAST.filter(x=>x.p===1&&x.wk>=curWeek()-2);const earlyOk=early.length&&early.every(x=>REC[si][x.id].a==='p');
+ const best=S.subs.reduce((a,b)=>b.p>(a?a.p:-1)?b:a,null);
+ return[
+  ['🎯','Без пропусков','вся прошлая неделя',wkOk],
+  ['🌅','Ранняя пташка','все первые пары за 2 недели',earlyOk],
+  ['📚','Посещаемость 90%+','за семестр',S.att>=90],
+  ['🧹','Без долгов','все задания закрыты',S.debts.length===0],
+  ['🔧','Закрыл 3 долга','отметьте сданные работы',S.done>=3],
+  ['⭐','Отличник','предмет на «5»',!!best&&best.p>=90],
+  ['🚀','Хорошист','общий балл 70%+',S.overall>=70],
+  ['👑','Топ-3 группы','по общему баллу',ALLS().sort((a,b)=>b.overall-a.overall).slice(0,3).some(z=>z.i===si)]]}
+const MOODS=[['🔥','Огонь'],['😎','Норм'],['😴','Устал'],['🤯','Сложно'],['🥳','Праздник']];
+const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function moodStats(){const r=rnd('mood'+dk(TODAY));const c=[0,0,0,0,0];const w=[3,4,2.5,2,1];
+ STUD.forEach((s,i)=>{if(i===USER&&MOOD[dk(TODAY)]!==undefined)return;let x=r()*13,k=0;while(x>w[k]&&k<4){x-=w[k];k++}c[k]++});
+ const m=MOOD[dk(TODAY)];if(m!==undefined)c[m]++;return c}
+const FACTS=['Повторение через день запоминается лучше, чем зубрёжка за ночь до контрольной.','Помодоро: 25 минут работы, 5 минут отдыха. Четыре круга — и большая пауза.','Объясни тему другу: если получилось просто, значит вы её поняли.','Сделайте самое трудное задание первым, пока свежая голова.','Сон 7–8 часов улучшает память сильнее, чем лишний час учёбы ночью.','Маленький шаг каждый день лучше рывка раз в месяц.','Пишите вопросы к лекции прямо на полях — их легко задать на следующей паре.','Закрыли долг — отметьте его в кабинете и заберите достижение.'];
+const fact=()=>FACTS[hash(dk(TODAY))%FACTS.length];
+
+/* theme + font */
+const FS=[0.9,1,1.1,1.2,1.3];
+function setTheme(t){document.documentElement.dataset.theme=t;LS.set('dc02-theme',t);try{localStorage.setItem('dc02-theme',t)}catch(e){}$('thm').textContent=t==='dark'?'☀':'☾';$('thm').setAttribute('aria-label',t==='dark'?'Светлая тема':'Тёмная тема')}
+function curTheme(){return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function setFs(d){let f=+(localStorage.getItem('dc02-fs')||1);let i=FS.indexOf(f);if(i<0)i=1;i=Math.max(0,Math.min(FS.length-1,i+d));document.documentElement.style.fontSize=(16*FS[i])+'px';try{localStorage.setItem('dc02-fs',FS[i])}catch(e){}$('fsm').disabled=i===0;$('fsp').disabled=i===FS.length-1}
+
+/* router */
+const st={w:curWeek(),subj:'Математика',cs:'Физика',cf:'past',sm:null,dd:null,hl:'',ts:'',tl:'',lt:'s'};
+function nav(){const t=[['home','Главная'],['schedule','Расписание'],['subjects','Предметы'],['course','Лекции и задания']];if(USER>=0)t.push(['me','Мой кабинет']);if(PARENT>=0)t.push(['parent','Кабинет родителя']);if(TEACH){t.push(['teacher','Кабинет преподавателя']);t.push(['journal','Журнал'])}return t}
+function route(){
+ const h=(location.hash||'#home').slice(1);
+ let v=h;if(h.startsWith('s-')||h==='overview')v='home';
+ if(!V[v])v='home';
+ $('tabs').innerHTML=nav().map(t=>'<a href="#'+t[0]+'" class="'+(t[0]===v?'on':'')+'">'+t[1]+'</a>').join('');
+ $('login').textContent=USER>=0?(STUD[USER][0].split(' ')[1]||STUD[USER][0]):TEACH?TEACH.name.split(' ')[0]:PARENT>=0?'Родитель':'Войти';$('login').classList.toggle('me',USER>=0||!!TEACH||PARENT>=0);
+ $('app').innerHTML=V[v]();
+}
+function lesCard(x,si){
+ let mark='';
+ if(x.date<=TODAY){if(si>=0){const o=REC[si][x.id];mark=o.a==='n'?' · <span class="c-n">н</span>':'';if(x.graded&&(o.a==='p'||o.made))mark+=' · <b style="color:'+col(o.s)+'">'+o.s+'</b>'}
+  else{const pr=REC.filter(r=>r[x.id].a==='p').length;mark=' · <span class="mut xs" style="font-weight:700">были '+pr+' из '+STUD.length+'</span>'}}
+ return '<button class="les" style="--c:var('+TC[x.ty]+')" data-l="'+x.id+'"><div class="tm"><b>'+x.t[0]+'</b><span>до '+x.t[1]+'</span><span>'+x.p+' пара</span></div><div><div class="nm">'+esc(x.s)+mark+'</div><div class="mt"><span class="ty">'+x.ty+'</span><span>'+room(x)+'</span><span>'+esc(x.tc)+'</span></div>'+(x.date<=TODAY?'<div class="tp">'+esc(x.topic)+'</div>':'')+'</div></button>';
+}
+const ptitle=(t,sub,right)=>'<div class="ptitle"><div><h1>'+t+'</h1>'+(sub?'<p class="mut" style="margin:.3rem 0 0">'+sub+'</p>':'')+'</div>'+(right||'')+'</div>';
+
+const V={
+home(){
+ const S=ALLS();const avg=S.reduce((a,b)=>a+b.overall,0)/S.length,att=S.reduce((a,b)=>a+b.att,0)/S.length;
+ const todayL=ALL.filter(x=>same(x.date,TODAY));let next=todayL,lbl='Сегодня, '+fd(TODAY);
+ if(!next.length){const f=ALL.find(x=>x.date>TODAY);if(f){next=ALL.filter(x=>same(x.date,f.date));lbl=DN[f.d]+', '+fd(f.date)}}
+ const semP=Math.round(PAST.length/ALL.length*100);
+ const ranked=[...S].sort((a,b)=>b.overall-a.overall);const top=ranked.slice(0,3);
+ const sAvg=SUBJ.map(s=>{const v=S.map(q=>q.subs.find(z=>z.s===s)).filter(Boolean);return{s,p:v.length?v.reduce((a,b)=>a+b.p,0)/v.length:null}}).filter(x=>x.p!==null).sort((a,b)=>b.p-a.p);
+ const mc=moodStats(),mt=mc.reduce((a,b)=>a+b,0),my=MOOD[dk(TODAY)];
+ const deco='<svg class="deco" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="1080" cy="80" r="190" fill="rgba(255,255,255,.06)"/><circle cx="980" cy="520" r="120" fill="rgba(250,204,21,.13)"/><circle cx="120" cy="560" r="160" fill="rgba(255,255,255,.05)"/><g fill="rgba(255,255,255,.18)">'+Array.from({length:48},(_,i)=>'<circle cx="'+(560+(i%12)*22)+'" cy="'+(40+Math.floor(i/12)*22)+'" r="2"/>').join('')+'</g><path d="M0 470 C 300 420, 500 560, 820 480 S 1200 420, 1200 420" stroke="rgba(255,255,255,.12)" stroke-width="2" fill="none"/></svg>';
+ return '<section class="hero">'+deco+'<div class="wrap hgrid"><div><span class="tag"><i></i>Digital College · 1 курс · неделя '+curWeek()+' из '+WEEKS+'</span><h1>Учёба группы <span class="hl" style="white-space:nowrap">26-DCPS-02</span> как на ладони</h1><p>Расписание по датам, оценки и посещаемость, лекции и задания каждого дня. Пропустили пару? Откройте курс, прочитайте лекцию, сделайте задание и отметьте, что сдали.</p><div class="btns" style="margin-top:1.2rem">'+(USER>=0?'<a class="btn lite" href="#me">Мой кабинет</a>':TEACH?'<a class="btn lite" href="#teacher">Кабинет преподавателя</a>':PARENT>=0?'<a class="btn lite" href="#parent">Кабинет родителя</a>':'<button class="btn lite" data-act="login">Войти</button>')+'<a class="btn ghost" href="#course">Лекции и задания</a><a class="btn ghost" href="#schedule">Расписание</a></div>'+
+ '<div class="kpis"><div class="kpi"><b>'+Math.round(avg)+'%</b><span>средний балл группы</span></div><div class="kpi"><b>'+Math.round(att)+'%</b><span>посещаемость</span></div><div class="kpi"><b>'+PAST.length+'</b><span>пар проведено</span></div><div class="kpi"><b>'+SUBJ.length+'</b><span>предметов</span></div></div></div>'+
+ '<div class="stage"><div class="float f1"><span class="ring" style="--p:'+semP+'" data-v="'+semP+'%"></span><span>семестр<br>пройден</span></div><div class="phone"><div class="ph"><b class="disp" style="font-size:1rem">'+lbl+'</b><span class="pill gb4">'+pl(next.length,['пара','пары','пар'])+'</span></div>'+(next.length?next.slice(0,5).map(x=>'<div class="mini" style="--c:var('+TC[x.ty]+')"><b>'+x.t[0]+'</b><div><b>'+esc(short(x.s))+'</b><span>'+x.ty+' · '+room(x)+'</span></div></div>').join(''):'<div class="empty">Пар нет — отдыхаем</div>')+'</div><div class="float f2">Совет дня: делай главное первым</div></div></div></section>'+
+ '<main class="wrap">'+nowBar()+'<div class="grid g3">'+[['#schedule','cal','--lec','Расписание','18 недель по датам: пары, аудитории и сколько человек было на каждой паре.'],['#subjects','grid','--pra','Предметы',SUBJ.length+' предметов, преподаватели, прогресс и средний балл группы.'],['#course','book','--men','Лекции и задания','Курс по датам: лекция, задание и файлы к каждому занятию. Пример — физика.'],['#me','user','--fiz','Кабинет студента','Вход по личному коду: свои оценки, дедлайны, трекер предметов и достижения.'],['#parent','user','--lec','Для родителей','Свой код: посещаемость ребёнка по дням, оценки, динамика и советы.'],['#teacher','file','--srop','Для преподавателей','Отдельный вход: журнал, оценки прямо в клетках, карточки учеников.']].map(f=>'<a class="card feat" href="'+f[0]+'"><span class="ico" style="--c:var('+f[2]+')">'+icon(f[1])+'</span><h3>'+f[3]+'</h3><span class="mut sm">'+f[4]+'</span></a>').join('')+'</div>'+
+ '<section class="blk split"><div class="card"><h2>Доска почёта</h2><div class="podium">'+[1,0,2].map(k=>{const s=top[k];return '<a class="pod" href="#journal"><div class="av" style="--c:'+AVC[s.i%AVC.length]+'">'+ini(s.name)+'</div><div class="nm">'+esc(s.name)+'</div><div class="mut xs">'+Math.round(s.overall)+'%</div><div class="st" style="height:'+(k===0?6:k===1?4.6:3.6)+'rem">'+(k+1)+'</div></a>'}).join('')+'</div>'+
+ (TEACH?ranked.slice(3):[]).map((s,k)=>'<div class="rk"><span class="mut">'+(k+4)+'</span><span><span class="nm">'+esc(s.name)+'</span><div class="track"><i style="width:'+s.overall+'%;background:'+col(s.overall)+'"></i></div></span><span class="v" style="color:'+col(s.overall)+'">'+Math.round(s.overall)+'%</span></div>').join('')+
+ (TEACH?'':'<p class="mut sm">Полный рейтинг и журнал видят только преподаватели. Свои баллы — в кабинете студента.</p>')+'<p class="mut xs" style="margin-top:.8rem">Шкала: 90–100% — «5», 70–89% — «4», 50–69% — «3», 0–49% — «2».</p></div>'+
+ '<div><div class="card"><h2>Настроение группы сегодня</h2><div class="moods">'+MOODS.map((m,k)=>'<button class="mood'+(my===k?' on':'')+'" data-mood="'+k+'"><span class="e">'+m[0]+'</span>'+m[1]+'</button>').join('')+'</div><div style="margin-top:.8rem">'+MOODS.map((m,k)=>'<div class="mbar"><span>'+m[0]+'</span><div class="track" style="height:.7rem"><i style="width:'+(mc[k]/mt*100)+'%;background:var(--ac)"></i></div><b>'+mc[k]+'</b></div>').join('')+'</div><p class="mut xs" style="margin:.6rem 0 0">'+(my===undefined?'Нажмите, как вы сегодня. Голос анонимный.':'Ваш голос учтён. Завтра можно проголосовать снова.')+'</p></div>'+
+ '<div class="card" style="margin-top:1rem;background:var(--ac2);border-color:transparent"><h2 style="color:var(--ac)">Совет дня</h2><p style="margin:0;font-size:1.05rem">'+fact()+'</p></div>'+
+ '<div class="card" style="margin-top:1rem"><h2>Средний балл по предметам</h2>'+sAvg.map(x=>'<div class="rk" style="grid-template-columns:minmax(0,1fr) 3rem"><span><span class="nm">'+esc(x.s)+'</span><div class="track"><i style="width:'+x.p+'%;background:'+col(x.p)+'"></i></div></span><span class="v">'+Math.round(x.p)+'%</span></div>').join('')+'</div></div></section></main>';
+},
+schedule(){
+ const L=ALL.filter(x=>x.wk===st.w);const tc={};L.forEach(x=>tc[x.ty]=(tc[x.ty]||0)+1);
+ const mode=st.sm||(matchMedia('(max-width:760px)').matches?'day':'grid');
+ let ctrl='<div class="ctrl"><button class="btn sq" data-act="wp" '+(st.w<=1?'disabled':'')+' aria-label="Предыдущая неделя">‹</button><select id="wsel" aria-label="Неделя">'+Array.from({length:WEEKS},(_,i)=>'<option value="'+(i+1)+'"'+(i+1==st.w?' selected':'')+'>Неделя '+(i+1)+' · '+fd(wd(i+1,0))+' – '+fd(wd(i+1,5))+'</option>').join('')+'</select><button class="btn sq" data-act="wn" '+(st.w>=WEEKS?'disabled':'')+' aria-label="Следующая неделя">›</button><button class="btn pri" data-act="wt">Сегодня</button>'+
+  '<div class="seg" role="group" aria-label="Вид">'+[['grid','Сетка недели'],['day','По дням']].map(m=>'<button data-sm="'+m[0]+'" class="'+(mode===m[0]?'on':'')+'">'+m[1]+'</button>').join('')+'</div>'+
+  '<select id="shl" aria-label="Выделить предмет"><option value="">Все предметы</option>'+SUBJ.map(s=>'<option'+(s===st.hl?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></div>';
+ let body='';
+ if(mode==='grid'){const used=SLOT.filter(s=>L.some(x=>x.p===s[0]));
+  body='<div class="card scroll" style="padding:.5rem"><table class="sg"><thead><tr><th class="n">Пара</th>'+[0,1,2,3,4,5].map(d=>{const dt=wd(st.w,d),t=same(dt,TODAY);return '<th class="'+(t?'td':'')+'"><span class="mut">'+DN[d]+'</span><br><b style="color:var(--ink);font-size:.9rem">'+fd(dt)+(t?' · сегодня':'')+'</b></th>'}).join('')+'</tr></thead><tbody>'+
+  (used.length?used.map(s=>'<tr><td class="n"><b>'+s[0]+' пара</b><br><span class="mut xs">'+s[1]+'–'+s[2]+'</span></td>'+[0,1,2,3,4,5].map(d=>{const x=L.find(z=>z.d===d&&z.p===s[0]);return '<td class="'+(same(wd(st.w,d),TODAY)?'td':'')+'">'+(x?slot(x):'')+'</td>'}).join('')+'</tr>').join(''):'<tr><td colspan="7" class="empty">На этой неделе пар нет</td></tr>')+'</tbody></table></div>';}
+ else{const dd=st.dd!=null?st.dd:(st.w===curWeek()?Math.min(5,(TODAY.getDay()+6)%7):0);
+  body='<div class="chips">'+[0,1,2,3,4,5].map(d=>{const dt=wd(st.w,d),n=L.filter(x=>x.d===d).length;return '<button class="chip'+(d===dd?' on':'')+'" data-dd="'+d+'">'+DN[d].slice(0,2)+', '+fd(dt)+(n?' · '+n:'')+(same(dt,TODAY)?' · сегодня':'')+'</button>'}).join('')+'</div>';
+  const arr=L.filter(x=>x.d===dd&&(!st.hl||x.s===st.hl)).sort((a,b)=>a.p-b.p);
+  body+='<div style="max-width:46rem">'+(arr.length?'<p class="mut sm">'+DN[dd]+': '+pl(arr.length,['пара','пары','пар'])+', с '+arr[0].t[0]+' до '+arr[arr.length-1].t[1]+'</p>'+arr.map((x,k)=>{let gap='';if(k){const g=mins(x.t[0])-mins(arr[k-1].t[1]);gap='<div class="gap">'+(g>=30?'Большой перерыв · '+g+' мин':'Перемена · '+g+' мин')+'</div>'}return gap+lesCard(x,USER)}).join(''):'<div class="empty">В этот день пар нет. Отдыхаем!</div>')+'</div>';}
+ return '<main class="wrap">'+ptitle('Расписание','Неделя '+st.w+' из '+WEEKS+', '+(st.w%2?'нечётная':'чётная')+' · '+fd(wd(st.w,0))+' – '+fd(wd(st.w,5))+' · '+pl(L.length,['пара','пары','пар']))+(st.w===curWeek()?nowBar():'')+ctrl+
+ '<div class="legend" style="margin-bottom:1rem">'+Object.keys(tc).map(t=>'<span style="--c:var('+TC[t]+')"><i></i>'+t+' · '+tc[t]+'</span>').join('')+'</div>'+body+'<p class="mut xs" style="margin-top:.8rem">Нажмите на пару, чтобы открыть тему, лекцию и задание.'+(USER>=0?' На прошедших парах видны ваши отметки.':'')+'</p></main>';
+},
+subjects(){
+ const S=ALLS();
+ return '<main class="wrap">'+ptitle('Предметы',pl(SUBJ.length,['предмет','предмета','предметов'])+' · '+pl(ALL.length,['пара','пары','пар'])+' за семестр, проведено '+PAST.length)+'<div class="grid">'+SUBJ.map(s=>{const L=ALL.filter(x=>x.s===s),P=PAST.filter(x=>x.s===s);const tcs=[...new Set(L.map(x=>x.tc))];const ty={};L.forEach(x=>ty[x.ty]=(ty[x.ty]||0)+1);
+  const v=S.map(q=>q.subs.find(z=>z.s===s)).filter(Boolean);const avg=v.length?v.reduce((a,b)=>a+b.p,0)/v.length:null;
+  let pr=0,tt=0;P.forEach(x=>REC.forEach(r=>{tt++;if(r[x.id].a==='p')pr++}));const nx=L.find(x=>x.date>TODAY);const pp=Math.round(P.length/L.length*100);
+  return '<div class="card"><div style="display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between"><div><h3>'+esc(s)+'</h3><p class="mut sm" style="margin:0">'+tcs.map(esc).join(', ')+'</p></div><span class="ring" style="--p:'+pp+'" data-v="'+pp+'%"></span></div><div class="legend" style="margin:.7rem 0">'+Object.keys(ty).map(t=>'<span style="--c:var('+TC[t]+')"><i></i>'+t+' · '+ty[t]+'</span>').join('')+'</div>'+
+  '<p class="sm" style="margin:0 0 .3rem">Проведено '+P.length+' из '+L.length+' пар · посещаемость <b>'+(tt?Math.round(pr/tt*100)+'%':'—')+'</b></p><p class="sm" style="margin:0 0 .3rem">Средний балл группы <b style="color:'+(avg===null?'inherit':col(avg))+'">'+(avg===null?'—':Math.round(avg)+'%')+'</b></p><p class="mut sm">'+(nx?'Следующая пара: '+DN[nx.d].toLowerCase()+', '+fd(nx.date)+', '+nx.t[0]:'В семестре пар больше нет')+'</p><div class="btns"><button class="btn pri" data-course="'+esc(s)+'">Лекции и задания</button><button class="btn" data-subj="'+esc(s)+'">Журнал</button></div></div>'}).join('')+'</div></main>';
+},
+course(){
+ const s=st.cs,L=ALL.filter(x=>x.s===s);const P=L.filter(x=>x.date<=TODAY);
+ let F=L;if(st.cf==='past')F=P;if(st.cf==='next')F=L.filter(x=>x.date>TODAY);if(st.cf==='todo'&&USER>=0)F=P.filter(x=>status(USER,x)!=='done');
+ let prog='';if(USER>=0){const tasks=P;const d=tasks.filter(x=>status(USER,x)==='done').length;const w=tasks.filter(x=>status(USER,x)==='work').length;const pc=tasks.length?Math.round(d/tasks.length*100):0;
+  prog='<div class="card" style="margin-bottom:1rem"><div class="prog"><span class="ring" style="--p:'+pc+';--c:var(--g5)" data-v="'+pc+'%"></span><div><b>'+esc(STUD[USER][0])+'</b>: сдано '+d+' из '+tasks.length+(w?' · в работе '+w:'')+' · осталось '+(tasks.length-d-w)+'</div></div></div>'}
+ else if(!TEACH)prog='<div class="tip">Войдите по личному коду, чтобы отмечать задания: «не начато», «в работе», «сдано».<span style="display:inline-block;margin-left:.6rem"><button class="btn pri" data-act="login" style="min-height:2.3rem">Войти</button></span></div>';
+ const byW={};F.forEach(x=>(byW[x.wk]=byW[x.wk]||[]).push(x));
+ return '<main class="wrap">'+ptitle('Лекции и задания по датам','Выберите предмет: к каждому занятию прикреплены лекция, задание и файлы. Сверху — самые свежие недели.')+
+ '<div class="chips" role="tablist">'+SUBJ.map(z=>'<button class="chip'+(z===s?' on':'')+'" data-course="'+esc(z)+'">'+esc(short(z))+(z==='Физика'?' · пример':'')+'</button>').join('')+'</div>'+prog+
+ '<div class="ctrl"><div class="seg" role="group" aria-label="Фильтр">'+[['all','Все'],['past','Прошедшие'],['next','Будущие']].concat(USER>=0?[['todo','Не сдано']]:[]).map(f=>'<button data-cf="'+f[0]+'" class="'+(st.cf===f[0]?'on':'')+'" style="'+(st.cf===f[0]?'background:var(--ac2);color:var(--ac)':'')+'">'+f[1]+'</button>').join('')+'</div>'+(s==='Физика'?'<a class="btn" href="files/fizika/shpargalka.html" target="_blank" rel="noopener">Шпаргалка по физике</a>':'')+'</div>'+
+ (F.length?Object.keys(byW).sort((a,b)=>b-a).map(w=>'<h3 style="margin:1.4rem 0 .7rem">Неделя '+w+' · '+fd(wd(+w,0))+' – '+fd(wd(+w,5))+'</h3><div class="tl">'+byW[w].map(x=>courseItem(x)).join('')+'</div>').join(''):'<div class="empty">Здесь пусто — по этому фильтру занятий нет.</div>')+'</main>';
+},
+journal(){
+ if(!TEACH)return gate('t');
+ const subs=TEACH.subj.includes('*')?SUBJ:TEACH.subj;if(!subs.includes(st.subj))st.subj=subs[0];
+ const L=PAST.filter(x=>x.s===st.subj).reverse();
+ return '<main class="wrap">'+ptitle('Журнал','н — пропуск, о — отработано, • — был на лекции. Новые даты слева.')+'<div class="ctrl"><select id="jsel" aria-label="Предмет">'+subs.map(s=>'<option'+(s===st.subj?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select><span class="mut sm">Нажмите на клетку, чтобы поставить оценку, на дату — чтобы отметить всю группу, на фамилию — карточка ученика · '+pl(L.length,['занятие','занятия','занятий'])+' проведено</span></div>'+
+ '<div class="card scroll" style="padding:.4rem"><table><thead><tr><th class="n">Студент</th><th>Итог</th><th>Оценка</th><th>Пропуски</th>'+L.map(x=>'<th><button class="dh" data-tl="'+x.id+'" title="'+esc(x.ty+' · '+x.topic)+'">'+x.date.getDate()+'.'+String(x.date.getMonth()+1).padStart(2,'0')+'<span class="mut">'+x.ty.slice(0,3)+'</span></button></th>').join('')+'</tr></thead><tbody>'+
+ STUD.map((s,i)=>{const q=stats(i).subs.find(z=>z.s===st.subj);const p=q?q.p:0,g=grade(p);return '<tr><td class="n"><button class="lnk" data-stu="'+i+'">'+esc(s[0])+'</button></td><td><b style="color:'+col(p)+'">'+Math.round(p)+'%</b></td><td><span class="pill gb'+g.g+'">'+g.g+'</span></td><td>'+(q?q.abs:0)+'</td>'+L.map(x=>{const o=REC[i][x.id];
+  const cb=v=>'<td><button class="jc" data-cell="'+i+'|'+x.id+'">'+v+'</button></td>';
+  if(!x.graded)return cb(o.a==='n'?'<span class="c-n">н</span>':'•');
+  if(o.a==='n'&&!o.made)return cb(status(i,x)==='done'?'<span class="c-o" title="Сдано, ждёт проверки">о?</span>':'<span class="c-n">н</span>');
+  return cb('<span class="'+(o.s<50?'c-low':'')+'">'+(o.made?'<span class="c-o">о</span>':'')+o.s+'</span>')}).join('')+'</tr>'}).join('')+
+ '</tbody></table></div><p class="mut xs" style="margin-top:.6rem">Итог — среднее за оцениваемые занятия, несданный пропуск = 0. Шкала: 90–100% «5», 70–89% «4», 50–69% «3», 0–49% «2».</p></main>';
+},
+teacher(){return teacherView()},
+parent(){return parentView()},
+me(){
+ if(USER<0&&PARENT>=0)return parentView();if(USER<0)return TEACH?'<main class="wrap"><div class="card"><h2>Вы вошли как преподаватель</h2><p>Кабинет студента открывается по личному коду студента.</p><a class="btn pri" href="#teacher">Кабинет преподавателя</a></div></main>':gate('s');
+ const i=USER,S=stats(i),g=grade(S.overall),L=level(i,S),B=badges(i,S);
+ const subs=[...S.subs].sort((a,b)=>a.p-b.p);const ov=Math.round(S.overall);
+ const lvP=L.next?Math.round((L.xp-L.from)/(L.next-L.from)*100):100;
+ const cheer=S.overall>=90?'Вы в топе. Держите темп!':S.overall>=70?'Крепкая «4». До «5» ближе, чем кажется.':S.overall>=50?'Твёрдая основа есть. Закройте пару долгов — и будет «4».':'Каждый сданный долг поднимает балл. Начните с одного сегодня.';
+ return '<section class="hero"><div class="wrap hgrid"><div><span class="tag"><i></i>Мой кабинет</span><h1>Привет, '+esc(STUD[i][0].split(' ')[1]||STUD[i][0])+'!</h1><p>'+cheer+'</p><div class="kpis"><div class="kpi"><b>'+ov+'%</b><span>общий балл</span></div><div class="kpi"><b>«'+g.g+'»</b><span>'+g.t+'</span></div><div class="kpi"><b>'+Math.round(S.att)+'%</b><span>посещаемость</span></div><div class="kpi"><b>'+S.debts.length+'</b><span>не сдано</span></div></div></div>'+
+ '<div class="phone"><div class="lvl"><span class="ring big" style="--p:'+ov+';--c:'+col(S.overall)+'" data-v="'+ov+'%"></span><div><span class="mut sm">Уровень '+(L.lv+1)+'</span><div class="disp" style="font-size:1.5rem;font-weight:800">'+L.name+'</div><div class="mut sm">'+L.xp+' XP'+(L.next?' · до следующего '+(L.next-L.xp):'')+'</div><div class="track" style="width:12rem;max-width:100%"><i style="width:'+lvP+'%;background:var(--sun)"></i></div></div></div><div class="btns" style="margin-top:1rem"><a class="btn pri" href="#course">Мои задания</a><button class="btn" data-act="logout">Выйти</button></div></div></div></section>'+
+ '<main class="wrap"><div class="split"><div class="card"><h2>Оценки по предметам</h2>'+subs.map(q=>'<div class="subj"><div><b>'+esc(q.s)+'</b><div class="track"><i style="width:'+q.p+'%;background:'+col(q.p)+'"></i></div><span class="mut xs">пропусков: '+q.abs+' из '+q.les+'</span></div><span class="v" style="color:'+col(q.p)+'">'+Math.round(q.p)+'%</span><span>'+gpill(q.p).replace(/» .*<\/span>/,'»</span>')+'</span></div>').join('')+
+ '<p class="mut xs" style="margin-top:.8rem">Шкала: 90–100% «5», 70–89% «4», 50–69% «3», 0–49% «2».</p></div>'+
+ '<div><div class="card"><h2>Советы и напоминания</h2>'+makeTips(i,S)+'</div>'+
+ '<div class="card" style="margin-top:1rem"><h2>Как настроение?</h2><div class="moods">'+MOODS.map((m,k)=>'<button class="mood'+(MOOD[dk(TODAY)]===k?' on':'')+'" data-mood="'+k+'"><span class="e">'+m[0]+'</span>'+m[1]+'</button>').join('')+'</div></div></div></div>'+
+ '<section class="blk grid"><div class="card"><h2>Дедлайны</h2>'+deadlines(i)+'</div><div class="card"><h2>Челлендж недели</h2>'+challenge(i,S)+'</div></section>'+
+ '<section class="blk"><h2>Трекер предметов</h2><div class="grid g3">'+tracker(i,S)+'</div></section>'+
+ '<section class="blk card"><h2>Достижения · '+B.filter(b=>b[3]).length+' из '+B.length+'</h2><div class="badges">'+B.map(b=>'<div class="badge'+(b[3]?'':' off')+'"><div class="bi">'+b[0]+'</div><b>'+b[1]+'</b><span>'+b[2]+'</span></div>').join('')+'</div></section>'+
+ '<section class="blk card"><h2>Нужно сдать · '+S.debts.length+'</h2>'+(S.debts.length?'<div class="tl">'+S.debts.slice().reverse().slice(0,10).map(x=>courseItem(x,1)).join('')+'</div>'+(S.debts.length>10?'<p class="mut">Ещё '+(S.debts.length-10)+' — в разделе «Лекции и задания», фильтр «Не сдано».</p>':''):'<div class="tip ok">Долгов нет. Красота!</div>')+'</section></main>';
+}};
+
+const SLOT=[[1,'08:00','09:20'],[2,'09:30','10:50'],[3,'11:00','12:20'],[4,'13:00','14:20'],[5,'14:30','15:50'],[6,'16:00','17:20'],[7,'17:30','18:50']];
+const mins=s=>{const a=s.split(':');return +a[0]*60+ +a[1]};
+function nowBar(){
+ const n=new Date(),T=new Date(n.getFullYear(),n.getMonth(),n.getDate()),nm=n.getHours()*60+n.getMinutes();
+ const today=ALL.filter(x=>same(x.date,T));const cur=today.find(x=>nm>=mins(x.t[0])&&nm<mins(x.t[1]));
+ const nxt=today.find(x=>mins(x.t[0])>nm)||ALL.find(x=>x.date>T);
+ const left=Math.max(0,Math.ceil((new Date(2027,0,1)-T)/864e5));
+ let a;
+ if(cur){const p=Math.round((nm-mins(cur.t[0]))/80*100);a='<div><div class="k">Сейчас идёт · '+cur.p+' пара</div><b>'+esc(cur.s)+'</b> <span class="mut sm">· '+room(cur)+' · до '+cur.t[1]+', осталось '+(mins(cur.t[1])-nm)+' мин</span><div class="track"><i style="width:'+p+'%;background:var(--g5)"></i></div></div>'}
+ else if(today.length&&nm<mins(today[today.length-1].t[1]))a='<div><div class="k">Сейчас</div><b>Перемена</b> <span class="mut sm">· можно выдохнуть</span></div>';
+ else if(today.length)a='<div><div class="k">Сегодня</div><b>Пары закончились</b> <span class="mut sm">· время для домашки и отдыха</span></div>';
+ else a='<div><div class="k">Сегодня</div><b>Пар нет</b> <span class="mut sm">· выходной</span></div>';
+ const b=nxt?'<div><div class="k">Дальше</div><b>'+esc(nxt.s)+'</b> <span class="mut sm">· '+(same(nxt.date,T)?'сегодня в '+nxt.t[0]+', через '+(mins(nxt.t[0])-nm)+' мин':DN[nxt.d].toLowerCase()+', '+fd(nxt.date)+' в '+nxt.t[0])+' · '+room(nxt)+'</span></div>':'';
+ return '<div class="card nowbar" id="nowbar">'+a+b+'<div><div class="k">До каникул</div><b class="disp" style="font-size:1.3rem">'+pl(left,['день','дня','дней'])+'</b></div></div>';
+}
+function slot(x){
+ let mk='';if(x.date<=TODAY){if(USER>=0){const o=REC[USER][x.id];mk=o.a==='n'?'<span class="c-n">пропуск</span>':x.graded?'<span style="color:'+col(o.s)+';font-weight:800">'+o.s+' баллов</span>':'<span>был(а)</span>'}else{mk='<span>были '+REC.filter(r=>r[x.id].a==='p').length+' из '+STUD.length+'</span>'}}
+ return '<button class="sl'+(st.hl&&x.s!==st.hl?' dim':'')+'" style="--c:var('+TC[x.ty]+')" data-l="'+x.id+'"><b>'+esc(short(x.s))+'</b><span><span class="ty">'+x.ty+'</span> · '+room(x)+'</span><span>'+esc(x.tc)+'</span>'+mk+'</button>';
+}
+function deadlines(i){
+ const L=PAST.filter(x=>status(i,x)!=='done'||(x.due>=TODAY&&x.graded&&status(i,x)!=='done')).sort((a,b)=>a.due-b.due);
+ const up=ALL.filter(x=>x.date>TODAY&&x.date<=new Date(TODAY.getTime()+3*864e5)&&x.ty!=='Лекция');
+ if(!L.length&&!up.length)return '<div class="tip ok">Все задания сданы. Вы машина!</div>';
+ return L.slice(0,6).map(x=>{const d=Math.round((x.due-TODAY)/864e5);const s=status(i,x);return '<button class="dl" data-l="'+x.id+'"><span><b>'+esc(short(x.s))+'</b> <span class="mut sm">· '+esc(x.topic)+'</span><br><span class="xs mut">'+(s==='work'?'в работе · ':'')+'занятие '+fd(x.date)+'</span></span><span class="pill '+(d<0?'gb2':d<=2?'gb3':'gb4')+'">'+(d<0?'просрочено '+(-d)+' дн.':d===0?'сегодня':'через '+d+' дн.')+'</span></button>'}).join('')+(L.length>6?'<p class="mut sm" style="margin-top:.5rem">И ещё '+(L.length-6)+'. Все — в «Лекциях и заданиях», фильтр «Не сдано».</p>':'')+
+ (up.length?'<p class="k mut xs" style="margin:.8rem 0 .2rem;font-weight:800">Скоро пары с заданиями</p>'+up.slice(0,3).map(x=>'<div class="sm">'+DN[x.d].slice(0,2)+', '+fd(x.date)+' · '+esc(short(x.s))+' · '+x.ty+'</div>').join(''):'');
+}
+function challenge(i,S){
+ const W=PAST.filter(x=>x.wk===curWeek());const att=W.filter(x=>REC[i][x.id].a==='p').length;const all=ALL.filter(x=>x.wk===curWeek()).length;
+ const p1=all?Math.round(att/all*100):0;const miss=W.length-att;
+ const dn=Math.min(2,S.done);
+ return '<div class="tip'+(miss?'':' ok')+'"><b>Ни одного пропуска на неделе</b><br><span class="sm">Был(а) на '+att+' из '+all+' пар'+(miss?' · уже '+pl(miss,['пропуск','пропуска','пропусков'])+', но следующую неделю можно сделать идеальной':' · пока идеально, держитесь!')+'</span><div class="track"><i style="width:'+p1+'%;background:var(--g5)"></i></div><span class="xs mut">Награда: +100 XP и значок «Без пропусков»</span></div>'+
+ '<div class="tip"><b>Закрыть 2 долга</b><br><span class="sm">'+(S.debts.length?'Отмечено сданных: '+dn+' из 2':'Долгов нет — челлендж выполнен автоматически')+'</span><div class="track"><i style="width:'+(S.debts.length?dn*50:100)+'%;background:var(--sun)"></i></div><span class="xs mut">Награда: +50 XP</span></div>';
+}
+function tracker(i,S){
+ return SUBJ.map(s=>{const P=PAST.filter(x=>x.s===s);if(!P.length)return'';const d=P.filter(x=>status(i,x)==='done').length;const pc=Math.round(d/P.length*100);const q=S.subs.find(z=>z.s===s);const p=q?q.p:0;const todo=P.length-d;
+  return '<button class="card trk" data-course="'+esc(s)+'"><span class="ring" style="--p:'+pc+';--c:'+(todo?'var(--g3)':'var(--g5)')+'" data-v="'+pc+'%"></span><span><b>'+esc(short(s))+'</b><br><span class="sm" style="color:'+col(p)+';font-weight:800">'+Math.round(p)+'% · «'+grade(p).g+'»</span><br><span class="xs mut">'+(todo?'не сдано: '+todo:'всё сдано')+'</span></span></button>'}).join('');
+}
+function teacherView(){
+ if(!TEACH)return gate('t');
+ const subs=TEACH.subj.includes('*')?SUBJ:TEACH.subj.filter(s=>SUBJ.includes(s));
+ if(!subs.includes(st.ts))st.ts=subs[0];
+ const P=PAST.filter(x=>x.s===st.ts);let x=P.find(z=>z.id===st.tl);if(!x){x=P[P.length-1];st.tl=x?x.id:''}
+ const S=ALLS();const sv=S.map(q=>q.subs.find(z=>z.s===st.ts)).filter(Boolean);const avg=sv.length?sv.reduce((a,b)=>a+b.p,0)/sv.length:0;
+ let pr=0,tt=0;P.forEach(z=>REC.forEach(r=>{tt++;if(r[z.id].a==='p')pr++}));
+ const debt=STUD.map((s,i)=>({i,n:P.filter(z=>needs(i,z)&&status(i,z)!=='done').length,w:P.filter(z=>needs(i,z)&&status(i,z)==='done').length})).filter(z=>z.n||z.w).sort((a,b)=>b.n-a.n);
+ let ros='';
+ if(x){const here=REC.filter(r=>r[x.id].a==='p').length;
+  ros='<div class="card"><div class="ptitle" style="margin-bottom:.6rem"><div><h2 style="margin:0">'+DN[x.d]+', '+fd(x.date)+' · '+x.t[0]+'</h2><p class="mut sm" style="margin:.2rem 0 0">'+x.ty+' · '+esc(x.topic)+' · присутствуют '+here+' из '+STUD.length+'</p></div><div class="btns"><button class="btn" data-act="allp">Все присутствовали</button><button class="btn" data-add="'+x.id+'">+ Материал</button></div></div>'+
+  '<div class="scroll"><table class="ros"><thead><tr><th>№</th><th>Студент</th><th>Посещение</th>'+(x.graded?'<th>Балл 0–100</th>':'')+'<th>Задание</th><th>Итог по предмету</th></tr></thead><tbody>'+
+  STUD.map((s,i)=>{const o=REC[i][x.id];const q=S[i].subs.find(z=>z.s===st.ts);const p=q?q.p:0;const sts=status(i,x);
+   return '<tr><td><span class="tbadge">'+(i+1)+'</span></td><td><button class="lnk" data-stu="'+i+'"><b>'+esc(s[0])+'</b></button>'+(o.ed?' <span class="pill gb4">изм.</span>':'')+'</td><td><div class="seg"><button data-ea="'+i+':p" class="'+(o.a==='p'?'on':'')+'">Был</button><button data-ea="'+i+':n" class="'+(o.a==='n'?'on':'')+'" style="'+(o.a==='n'?'color:var(--g2)':'')+'">Н</button></div></td>'+
+   (x.graded?'<td><input type="number" min="0" max="100" inputmode="numeric" data-es="'+i+'" value="'+(o.a==='n'&&!o.made?'':o.s)+'" aria-label="Балл '+esc(s[0])+'" placeholder="—"></td>':'')+
+   '<td>'+(o.a==='n'&&!o.made?(sts==='done'?'<span class="pill gb4">сдано, проверить</span>':sts==='work'?'<span class="pill gb3">в работе</span>':'<span class="pill gb2">долг</span>'):'<span class="pill gb5">на паре</span>')+'</td><td><b style="color:'+col(p)+'">'+Math.round(p)+'%</b> «'+grade(p).g+'»</td></tr>'}).join('')+'</tbody></table></div>'+
+  '<p class="mut xs" style="margin-top:.6rem">Изменения сохраняются сразу. Пропуск с выставленным баллом считается отработанным.</p></div>'}
+ return '<section class="hero" style="padding:1.6rem 0 1.8rem"><div class="wrap"><span class="tag"><i></i>Кабинет преподавателя</span><h1 style="font-size:clamp(1.6rem,3.6vw,2.4rem)">Здравствуйте, '+esc(TEACH.name)+'</h1><div class="kpis" style="margin-top:1rem"><div class="kpi"><b>'+Math.round(avg)+'%</b><span>средний балл по предмету</span></div><div class="kpi"><b>'+(tt?Math.round(pr/tt*100):0)+'%</b><span>посещаемость</span></div><div class="kpi"><b>'+P.length+'</b><span>пар проведено</span></div><div class="kpi"><b>'+debt.reduce((a,b)=>a+b.n,0)+'</b><span>несданных работ</span></div></div><div class="btns" style="margin-top:1rem"><a class="btn lite" href="#journal">Журнал предмета</a><button class="btn ghost" data-act="logout">Выйти</button></div></div></section>'+
+ '<main class="wrap"><div class="ctrl"><select id="tsel" aria-label="Предмет">'+subs.map(s=>'<option'+(s===st.ts?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select><select id="tlsel" aria-label="Занятие">'+P.slice().reverse().map(z=>'<option value="'+z.id+'"'+(z.id===st.tl?' selected':'')+'>'+fd(z.date)+' · '+z.t[0]+' · '+z.ty+' · '+esc(z.topic)+'</option>').join('')+'</select></div>'+
+ (x?ros:'<div class="empty">По этому предмету пар ещё не было.</div>')+
+ '<section class="blk card"><h2>Долги по предмету</h2>'+(debt.length?debt.map(z=>'<div class="rk" style="grid-template-columns:minmax(0,1fr) auto"><span class="nm">'+esc(STUD[z.i][0])+'</span><span>'+(z.n?'<span class="pill gb2">долгов: '+z.n+'</span> ':'')+(z.w?'<span class="pill gb4">на проверку: '+z.w+'</span>':'')+'</span></div>').join(''):'<div class="tip ok">Долгов нет</div>')+'</section></main>';
+}
+
+function cellDlg(si,id){const x=ALL.find(z=>z.id===id),o=REC[si][id];
+ openDlg('<h2 style="margin-top:.2rem">'+esc(STUD[si][0])+'</h2><p class="mut sm">'+esc(x.s)+' · '+DN[x.d]+', '+fd(x.date)+' · '+x.t[0]+' · '+x.ty+' · '+esc(x.topic)+'</p>'+
+ '<form id="fcell" data-si="'+si+'" data-id="'+id+'"><label>Посещение</label><div class="seg" style="display:flex;margin-bottom:1rem"><button type="button" style="flex:1" data-cp="p" class="'+(o.a==='p'?'on':'')+'">Был(а)</button><button type="button" style="flex:1" data-cp="n" class="'+(o.a==='n'?'on':'')+'">Пропуск</button></div>'+
+ (x.graded?'<label>Балл, 0–100<input type="number" id="cs" min="0" max="100" inputmode="numeric" value="'+(o.a==='n'&&!o.made?'':o.s)+'" placeholder="не выставлен"></label><div class="btns" style="margin:-.3rem 0 1rem">'+[100,90,80,70,60,50,0].map(v=>'<button type="button" class="btn" style="min-height:2.3rem;padding:0 .7rem" data-qs="'+v+'">'+v+'</button>').join('')+'</div>':'<p class="mut sm">Лекция: отмечается только посещение.</p>')+
+ '<input type="hidden" id="ca" value="'+o.a+'"><div class="btns"><button class="btn pri" type="submit">Сохранить</button><button class="btn" type="button" data-stu="'+si+'">Карточка ученика</button></div></form>');
+ const f=$('fcell');f.onsubmit=e=>{e.preventDefault();const a=$('ca').value;const cs=$('cs');let s=cs?cs.value.trim():'';s=s===''?(a==='n'?0:undefined):+s;setEdit(si,id,a,s);$('dlg').close();const y=scrollY;route();scrollTo(0,y)};
+}
+function stuDlg(si){const S=stats(si),g=grade(S.overall);const subs=[...S.subs].sort((a,b)=>a.p-b.p);
+ const last=PAST.slice().reverse().filter(x=>!TEACH||canT(x.s)).slice(0,8);
+ openDlg('<div class="lvl" style="margin-bottom:1rem"><span class="ring mid" style="--p:'+Math.round(S.overall)+';--c:'+col(S.overall)+'" data-v="'+Math.round(S.overall)+'%"></span><div><h2 style="margin:0">'+esc(STUD[si][0])+'</h2><div>'+gpill(S.overall)+'</div><p class="mut sm" style="margin:.3rem 0 0">Посещаемость '+Math.round(S.att)+'% · пропусков '+S.abs+' из '+S.tot+' · не сдано '+S.debts.length+'</p></div></div>'+
+ '<h3>По предметам</h3>'+subs.map(q=>'<div class="rk" style="grid-template-columns:minmax(0,1fr) 3rem 2rem"><span><span class="nm">'+esc(q.s)+'</span><div class="track"><i style="width:'+q.p+'%;background:'+col(q.p)+'"></i></div></span><span class="v" style="color:'+col(q.p)+'">'+Math.round(q.p)+'%</span><span class="pill gb'+grade(q.p).g+'">'+grade(q.p).g+'</span></div>').join('')+
+ '<h3 style="margin-top:1rem">Последние занятия'+(TEACH&&!TEACH.subj.includes('*')?' по вашим предметам':'')+'</h3>'+last.map(x=>{const o=REC[si][x.id];return '<button class="dl" data-cell="'+si+'|'+x.id+'"><span><b>'+fd(x.date)+'</b> · '+esc(short(x.s))+' <span class="mut sm">· '+x.ty+'</span></span><span>'+(o.a==='n'&&!o.made?'<span class="pill gb2">н</span>':x.graded?'<span class="pill gb'+grade(o.s).g+'">'+o.s+'</span>':'<span class="pill gb5">был</span>')+'</span></button>'}).join('')+
+ (S.debts.length?'<h3 style="margin-top:1rem">Не сдано · '+S.debts.length+'</h3><p class="sm">'+S.debts.slice(-6).reverse().map(x=>fd(x.date)+' — '+esc(short(x.s))).join('<br>')+'</p>':'')+
+ '<p class="mut xs">Код родителя и личный код ученика выдаёт куратор.</p>');
+}
+function parentView(){
+ if(PARENT<0)return gate('p');
+ const i=PARENT,S=stats(i),g=grade(S.overall),name=STUD[i][0],first=name.split(' ')[1]||name,B=badges(i,S);
+ const cw=curWeek();const WL=PAST.filter(x=>x.wk===cw);const wAtt=WL.filter(x=>REC[i][x.id].a==='p').length;const wGr=WL.filter(x=>x.graded&&(REC[i][x.id].a==='p'||REC[i][x.id].made));const wAvg=wGr.length?wGr.reduce((a,x)=>a+REC[i][x.id].s,0)/wGr.length:null;
+ const sum=S.overall>=90?first+' учится на отлично. Есть чем гордиться!':S.overall>=70?first+' уверенно держит «4». Немного усилий — и будет «5».':S.overall>=50?first+' учится на «3». Помогите закрыть долги, и оценка быстро вырастет.':first+' сейчас нужна ваша поддержка: много пропусков и несданных работ.';
+ // calendar
+ let cal='<div class="scroll"><table class="cal"><thead><tr><th></th>'+DN.map(d=>'<th>'+d.slice(0,2)+'</th>').join('')+'</tr></thead><tbody>';
+ for(let w=1;w<=cw;w++){cal+='<tr><th class="mut xs">'+fd(wd(w,0))+'</th>';for(let d=0;d<6;d++){const L=PAST.filter(x=>x.wk===w&&x.d===d);const pr=L.filter(x=>REC[i][x.id].a==='p').length;const c=!L.length?'var(--bd)':pr===L.length?'var(--g5)':pr===0?'var(--g2)':'var(--g3)';cal+='<td><span class="cd" style="background:'+c+(L.length?'':';opacity:.45')+'" title="'+fd(wd(w,d))+(L.length?': был(а) на '+pr+' из '+L.length:': пар нет')+'"></span></td>'}cal+='</tr>'}
+ cal+='</tbody></table></div><div class="legend" style="margin-top:.6rem"><span style="--c:var(--g5)"><i></i>все пары</span><span style="--c:var(--g3)"><i></i>часть пар</span><span style="--c:var(--g2)"><i></i>пропустил день</span><span style="--c:var(--bd)"><i></i>нет пар</span></div>';
+ // trend
+ const tr=[];for(let w=1;w<=cw;w++){const L=PAST.filter(x=>x.wk===w&&x.graded);if(!L.length)continue;tr.push([w,L.reduce((a,x)=>a+REC[i][x.id].s,0)/L.length])}
+ const trend='<div class="bars">'+tr.map(([w,v])=>'<div class="bcol" title="Неделя '+w+': '+Math.round(v)+'%"><span class="xs" style="font-weight:800">'+Math.round(v)+'</span><i style="height:'+Math.max(4,v)+'%;background:'+col(v)+'"></i><span class="xs mut">'+w+'</span></div>').join('')+'</div><p class="mut xs" style="margin:.4rem 0 0">Средний балл за каждую неделю семестра (номер недели внизу).</p>';
+ const feed=PAST.slice().reverse().slice(0,10).map(x=>{const o=REC[i][x.id];return '<div class="dl" style="cursor:default"><span><b>'+fd(x.date)+'</b> · '+esc(short(x.s))+' <span class="mut sm">· '+x.ty+' · '+esc(x.topic)+'</span></span><span>'+(o.a==='n'&&!o.made?'<span class="pill gb2">пропуск</span>':x.graded?'<span class="pill gb'+grade(o.s).g+'">'+o.s+'</span>':'<span class="pill gb5">был(а)</span>')+'</span></div>'}).join('');
+ const subs=[...S.subs].sort((a,b)=>b.p-a.p);const good=subs.filter(q=>q.p>=80).slice(0,3),weak=subs.filter(q=>q.p<70).slice(-3).reverse();
+ const praise=(good.length?good.map(q=>'<div class="tip ok">'+esc(q.s)+' — '+Math.round(q.p)+'%. Похвалите за этот предмет!</div>').join(''):'')+B.filter(b=>b[3]).slice(0,3).map(b=>'<div class="tip ok">'+b[0]+' Достижение «'+b[1]+'»</div>').join('')||'<div class="tip">Пока без больших побед, но каждая сданная работа — шаг вперёд. Похвалите за старание.</div>';
+ const talk=[];if(weak.length)talk.push('Слабые предметы: '+weak.map(q=>esc(q.s)+' ('+Math.round(q.p)+'%)').join(', ')+'. Спросите, что непонятно, и предложите помощь или консультацию у преподавателя.');
+ if(S.debts.length)talk.push('Несданных работ: '+S.debts.length+'. Договоритесь закрывать по 2–3 в неделю: все лекции и задания есть на сайте в разделе «Лекции и задания».');
+ if(S.att<85)talk.push('Посещаемость '+Math.round(S.att)+'%. Узнайте причину пропусков: усталость, транспорт, сложности с предметом?');
+ if(wAtt<WL.length)talk.push('На этой неделе пропущено пар: '+(WL.length-wAtt)+'.');
+ if(!talk.length)talk.push('Поводов для беспокойства нет. Спросите, что было интересного на парах на этой неделе.');
+ const nx=ALL.find(x=>x.date>TODAY);const day=nx?ALL.filter(x=>same(x.date,nx.date)):[];const todayL=ALL.filter(x=>same(x.date,TODAY));
+ const tcs={};ALL.forEach(x=>{(tcs[x.s]=tcs[x.s]||new Set()).add(x.tc)});
+ return '<section class="hero"><div class="wrap hgrid"><div><span class="tag"><i></i>Кабинет родителя</span><h1>'+esc(first)+': как дела в колледже?</h1><p>'+sum+'</p><div class="kpis"><div class="kpi"><b>'+Math.round(S.overall)+'%</b><span>общий балл</span></div><div class="kpi"><b>«'+g.g+'»</b><span>'+g.t+'</span></div><div class="kpi"><b>'+Math.round(S.att)+'%</b><span>посещаемость</span></div><div class="kpi"><b>'+S.debts.length+'</b><span>не сдано</span></div></div></div>'+
+ '<div class="phone"><b class="disp" style="font-size:1.05rem">Неделя '+cw+' в цифрах</b><div class="wk"><div><b>'+wAtt+'/'+WL.length+'</b><span>пар посетил(а)</span></div><div><b>'+(wAvg===null?'—':Math.round(wAvg))+'</b><span>средний балл</span></div><div><b>'+wGr.length+'</b><span>новых оценок</span></div><div><b>'+B.filter(b=>b[3]).length+'</b><span>достижений</span></div></div><div class="btns" style="margin-top:.8rem"><button class="btn" data-act="logout">Выйти</button></div></div></div></section>'+
+ '<main class="wrap"><div class="grid"><div class="card"><h2>Чем похвалить</h2>'+praise+'</div><div class="card"><h2>О чём поговорить</h2>'+talk.map(t=>'<div class="tip">'+t+'</div>').join('')+'</div></div>'+
+ '<section class="blk split"><div class="card"><h2>Календарь посещаемости</h2>'+cal+'</div><div class="card"><h2>Динамика оценок</h2>'+trend+'</div></section>'+
+ '<section class="blk split"><div class="card"><h2>Последние оценки</h2>'+feed+'</div><div class="card"><h2>Оценки по предметам</h2>'+subs.map(q=>'<div class="rk" style="grid-template-columns:minmax(0,1fr) 3rem 2rem"><span><span class="nm">'+esc(q.s)+'</span><div class="track"><i style="width:'+q.p+'%;background:'+col(q.p)+'"></i></div></span><span class="v" style="color:'+col(q.p)+'">'+Math.round(q.p)+'%</span><span class="pill gb'+grade(q.p).g+'">'+grade(q.p).g+'</span></div>').join('')+'</div></section>'+
+ '<section class="blk grid"><div class="card"><h2>'+(todayL.length?'Сегодня':'Ближайший учебный день')+'</h2>'+((todayL.length?todayL:day).map(x=>'<div class="mini" style="--c:var('+TC[x.ty]+')"><b>'+x.t[0]+'</b><div><b>'+esc(short(x.s))+'</b><span>'+x.ty+' · '+room(x)+(x.date<=TODAY?' · '+(REC[i][x.id].a==='p'?'был(а)':'пропуск'):'')+'</span></div></div>').join('')||'<div class="empty">Пар нет</div>')+'</div>'+
+ '<div class="card"><h2>Несданные работы</h2>'+(S.debts.length?S.debts.slice(-8).reverse().map(x=>'<div class="dl" style="cursor:default"><span><b>'+esc(short(x.s))+'</b> <span class="mut sm">· '+esc(x.topic)+'</span></span><span class="xs mut">'+fd(x.date)+'</span></div>').join('')+(S.debts.length>8?'<p class="mut sm">и ещё '+(S.debts.length-8)+'</p>':''):'<div class="tip ok">Всё сдано!</div>')+'</div>'+
+ '<div class="card"><h2>Преподаватели</h2>'+SUBJ.map(s=>'<div class="sm" style="padding:.3rem 0;border-bottom:1px solid var(--bd)"><b>'+esc(short(s))+'</b> <span class="mut">· '+[...tcs[s]].map(esc).join(', ')+'</span></div>').join('')+'<p class="mut xs" style="margin-top:.6rem">Вопросы по учёбе — куратору группы.</p></div></section>'+
+ '<section class="blk card"><h2>Достижения '+esc(first)+'</h2><div class="badges">'+B.map(b=>'<div class="badge'+(b[3]?'':' off')+'"><div class="bi">'+b[0]+'</div><b>'+b[1]+'</b><span>'+b[2]+'</span></div>').join('')+'</div></section>'+
+ '<p class="mut xs" style="margin-top:1rem">Вы видите данные только своего ребёнка. Код родителя не даёт доступа к другим ученикам и не позволяет менять оценки.</p></main>';
+}
+
+function courseItem(x,compact){
+ const ph=x.s==='Физика'?PHYS[x.ti]:null;const past=x.date<=TODAY;
+ const kind=x.ty==='Лекция'?'Лекция':x.ty==='СРОП'?'Самостоятельная работа':x.ty==='Ментор'?'Встреча с ментором':x.ty==='Практика'?'Практическая работа':x.ty==='Физкультура'?'Тренировка':'Практическое занятие';
+ let st2='';if(USER>=0&&past){const o=REC[USER][x.id];const s=status(USER,x);
+  const info=o.a==='n'?(o.made?'<span class="pill gb3">пропуск, отработано · '+o.s+'</span>':'<span class="pill gb2">пропуск · срок '+fd(x.due)+'</span>'):'<span class="pill gb5">был(а)'+(x.graded?' · '+o.s+' баллов':'')+'</span>';
+  st2='<div class="btns" style="margin-top:.6rem">'+info+'<div class="seg" role="group" aria-label="Статус задания">'+[['todo','Не начато'],['work','В работе'],['done','Сдано']].map(z=>'<button data-s="'+z[0]+'" data-st="'+x.id+'" class="'+(s===z[0]?'on':'')+'">'+z[1]+'</button>').join('')+'</div></div>'}
+ let body='';
+ if(ph){const task=x.ty==='Лекция'?'Конспект + ответы на вопросы':x.part===1?'Задачи 1–2':'Задачи 1–3, оформить решение';
+  body='<p style="margin:.3rem 0">'+(compact?esc(ph[1].slice(0,140))+'…':esc(ph[1]))+'</p><div class="formula">'+ph[2].map(f=>'<span>'+esc(f)+'</span>').join('')+'</div>'+(compact?'':'<details class="more"><summary>Вопросы и задачи</summary><b class="sm">Вопросы к лекции</b><ol class="q">'+ph[3].map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol><b class="sm">Задачи</b><ol class="q">'+ph[4].map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol></details>')+
+  '<p class="sm" style="margin:.4rem 0"><b>Задание:</b> '+task+'. Срок: '+fd(x.due)+'.</p>';}
+ else body='<p class="sm" style="margin:.3rem 0"><b>Лекция:</b> тема «'+esc(x.topic)+'», занятие №'+x.n+'. Ключевые определения, примеры и 3 главные мысли.</p><p class="sm" style="margin:.3rem 0"><b>Задание:</b> '+TASK[x.ty]+' Срок: '+fd(x.due)+'.</p>';
+ const nn=String(x.ti+1).padStart(2,'0');
+ const files=ph?'<a class="file" style="--c:var(--lec)" href="files/fizika/lekciya-'+nn+'.html" target="_blank" rel="noopener"><i>HTML</i>Лекция '+(x.ti+1)+'</a><a class="file" style="--c:var(--pra)" href="files/fizika/zadachi-'+nn+'.html" target="_blank" rel="noopener"><i>HTML</i>Задачи '+(x.ti+1)+'</a>':'<span class="file" style="--c:var(--lec)"><i>PDF</i>'+esc(short(x.s))+' — лекция '+x.n+'</span><span class="file" style="--c:var(--pra)"><i>DOC</i>Задание '+x.n+'</span>';
+ const ex=(EXTRA[x.id]||[]).map(e=>e.u?'<a class="file" href="'+esc(e.u)+'" target="_blank" rel="noopener"><i>URL</i>'+esc(e.t)+'</a>':'<span class="file"><i>+</i>'+esc(e.t)+'</span>').join('');
+ return '<div class="tli" style="--c:var('+TC[x.ty]+')"><div class="card"><div class="hd"><span class="mut sm"><b style="color:var(--ink)">'+DN[x.d]+', '+fd(x.date)+'</b> · '+x.t[0]+' · '+kind+' · '+esc(x.tc)+'</span>'+(past?'':'<span class="pill gb4">скоро</span>')+'</div><h3>'+(compact?esc(x.s)+': ':'')+esc(x.topic)+'</h3>'+body+'<div class="files">'+files+ex+'</div>'+st2+(compact||!canT(x.s)?'':'<div class="btns" style="margin-top:.5rem"><button class="btn" data-add="'+x.id+'" style="min-height:2.3rem">+ Прикрепить материал</button>'+(past?'<button class="btn" data-tl="'+x.id+'" style="min-height:2.3rem">Отметки в журнале</button>':'')+'</div>')+'</div></div>';
+}
+
+function makeTips(i,S){
+ const t=[];const subs=[...S.subs].sort((a,b)=>a.p-b.p);const w=subs[0],b=subs[subs.length-1];
+ const next=[50,70,90].find(v=>v>S.overall);
+ if(S.overall===0)t.push(['bad','Пока баллов нет, но всё поправимо. Откройте «Нужно сдать», возьмите 2 задания этой недели и сдайте их. Подойдите к куратору составить план.']);
+ else if(next)t.push(['','До «'+grade(next).g+'» не хватает '+(next-S.overall).toFixed(1)+'%. Быстрее всего — закрыть пропуски: каждый несданный считается как 0.']);
+ if(S.att<85)t.push(['bad','Посещаемость '+Math.round(S.att)+'% ('+pl(S.abs,['пропуск','пропуска','пропусков'])+'). Держите её выше 85%, на парах баллы зарабатываются легче всего.']);
+ if(S.debts.length){const d=S.debts[S.debts.length-1];t.push(['bad','Не сдано: '+S.debts.length+'. Самое свежее — «'+esc(d.s)+'», '+fd(d.date)+'. Лекция и задание прикреплены к этой дате.'])}
+ if(w&&w.p<70){const T=w.p<50?50:70;const k=Math.ceil(w.n*(T-w.p)/(100-T));t.push(['','Слабое место — '+esc(w.s)+' ('+Math.round(w.p)+'%). До '+T+'% нужно около '+pl(k,['занятия','занятий','занятий'])+' на 100 баллов или закрыть пропуски.'])}
+ if(b&&b.p>=85)t.push(['ok','Сильная сторона — '+esc(b.s)+' ('+Math.round(b.p)+'%). Помогите одногруппнику: объясняя, вы запоминаете ещё лучше.']);
+ const nx=ALL.find(x=>x.date>TODAY);if(nx){const day=ALL.filter(x=>same(x.date,nx.date));t.push(['','Напоминание: '+DN[nx.d].toLowerCase()+', '+fd(nx.date)+' — '+[...new Set(day.map(x=>short(x.s)))].join(', ')+'. Первая пара в '+day[0].t[0]+'.'])}
+ return t.map(([c,s])=>'<div class="tip '+c+'">'+s+'</div>').join('');
+}
+
+function loginForm(r){r=r||st.lt;st.lt=r;return '<div class="seg" style="display:flex;margin-bottom:1rem" role="tablist"><button style="flex:1" data-lt="s" class="'+(r==='s'?'on':'')+'">Студент</button><button style="flex:1" data-lt="p" class="'+(r==='p'?'on':'')+'">Родитель</button><button style="flex:1" data-lt="t" class="'+(r==='t'?'on':'')+'">Преподаватель</button></div>'+(r==='p'?'<form id="flog" data-r="p"><label>Ваш ребёнок<select id="lu" required><option value="">Выберите ученика…</option>'+STUD.map((s,i)=>'<option value="'+i+'">'+esc(s[0])+'</option>').join('')+'</select></label><label>Код родителя, например ABCD-1234<input type="text" id="lp" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" required></label><p class="mut xs" id="lerr">Код родителя выдаёт куратор, он отличается от кода ученика и открывает только данные вашего ребёнка.</p><div class="btns"><button class="btn pri" type="submit">Войти</button></div></form>':r==='s'?
+ '<form id="flog" data-r="s"><label>Ваше ФИО<select id="lu" required><option value="">Выберите себя…</option>'+STUD.map((s,i)=>'<option value="'+i+'">'+esc(s[0])+'</option>').join('')+'</select></label><label>Личный код, 6 цифр<input type="password" id="lp" inputmode="numeric" autocomplete="off" maxlength="6" required></label><p class="mut xs" id="lerr">Код выдаёт куратор. Никому его не сообщайте. Забыли код — спросите куратора.</p><div class="btns"><button class="btn pri" type="submit">Войти</button></div></form>'
+ :'<form id="flog" data-r="t"><label>Логин<input type="text" id="lu" autocomplete="username" autocapitalize="off" spellcheck="false" required></label><label>Пароль<input type="password" id="lp" autocomplete="current-password" required></label><p class="mut xs" id="lerr">Логин и пароль выдаёт администратор журнала.</p><div class="btns"><button class="btn pri" type="submit">Войти</button></div></form>')}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let FAIL=LS.get('dc02-fail',{n:0,t:0});
+function bindLogin(){const f=$('flog');if(!f||f.dataset.b)return;f.dataset.b=1;f.onsubmit=async e=>{e.preventDefault();const err=$('lerr');const bad=m=>{err.textContent=m;err.style.color='var(--g2)'};
+ if(FAIL.t>Date.now()){bad('Слишком много попыток. Подождите '+Math.ceil((FAIL.t-Date.now())/1000)+' с.');return}
+ if(!(window.crypto&&crypto.subtle)){bad('Вход работает только по https. Откройте сайт по защищённой ссылке.');return}
+ const r=f.dataset.r,u=$('lu').value.trim(),p=$('lp').value.trim();if(u===''||!p)return;let ok=false;
+ if(r==='s'){ok=ACC.students[+u]===await sha('dc02:s'+u+':'+p);if(ok)AUTH={r:'s',i:+u}}
+ else if(r==='p'){const c=p.toUpperCase().replace(/[^A-Z0-9]/g,'');const cc=c.slice(0,4)+'-'+c.slice(4);ok=ACC.parents[+u]===await sha('dc02:p'+u+':'+cc);if(ok)AUTH={r:'p',i:+u}}
+ else{const t=ACC.teachers.find(z=>z.login===u.toLowerCase());ok=!!t&&t.h===await sha('dc02:t'+t.login+':'+p);if(ok)AUTH={r:'t',l:t.login}}
+ if(!ok){FAIL.n++;if(FAIL.n>=5)FAIL={n:0,t:Date.now()+60000};LS.set('dc02-fail',FAIL);bad(r==='t'?'Неверный логин или пароль.':'Код не подходит. Проверьте ФИО и код.');return}
+ FAIL={n:0,t:0};LS.set('dc02-fail',FAIL);LS.set('dc02-auth',AUTH);applyAuth();if($('dlg').open)$('dlg').close();const dest=AUTH.r==='s'?'me':AUTH.r==='p'?'parent':'teacher';if(location.hash==='#'+dest)route();else location.hash=dest;if(AUTH.r==='s')setTimeout(confetti,300)}}
+function gate(r){return '<main class="wrap" style="max-width:34rem"><div class="card" style="margin-top:1rem"><h1 style="font-size:1.7rem">'+(r==='s'?'Вход для студента':r==='p'?'Кабинет родителя':'Раздел для преподавателей')+'</h1><p class="mut">'+(r==='p'?'Следите за учёбой своего ребёнка: посещаемость по дням, оценки, динамика, несданные работы и советы, о чём поговорить дома.':r==='s'?'Войдите по своему личному коду: увидите свои оценки, дедлайны, трекер предметов и достижения.':'Журнал и отметки доступны только преподавателям. Войдите по логину и паролю.')+'</p>'+loginForm(r)+'</div></main>'}
+
+/* dialogs */
+const closeBtn='<button class="btn sq x" data-close aria-label="Закрыть">×</button>';
+function openDlg(html){$('dlgb').innerHTML=closeBtn+html;if(!$('dlg').open)$('dlg').showModal();bindLogin()}
+function openL(id){const x=ALL.find(z=>z.id===id);if(!x)return;
+ openDlg('<h2 style="margin-top:.2rem">'+esc(x.s)+'</h2><p class="mut sm">'+DN[x.d]+', '+fd(x.date)+' · '+x.t[0]+'–'+x.t[1]+' · '+x.ty+' · '+room(x)+(x.tg?' · вместе с '+esc(x.tg.replace(/26-DCPS-/g,'DCPS-')):'')+'</p>'+courseItem(x)+'<div class="btns">'+(canT(x.s)&&x.date<=TODAY?'<button class="btn pri" data-tl="'+x.id+'">Выставить отметки</button>':'')+'<button class="btn'+(canT(x.s)?'':' pri')+'" data-course="'+esc(x.s)+'">Весь курс по предмету</button></div>')}
+function openAdd(id){const x=ALL.find(z=>z.id===id);
+ openDlg('<h2 style="margin-top:.2rem">Прикрепить материал</h2><p class="mut sm">'+esc(x.s)+' · '+DN[x.d]+', '+fd(x.date)+'</p><form id="fadd"><label>Название<input type="text" id="at" required placeholder="Например: презентация к лекции"></label><label>Ссылка (необязательно)<input type="text" id="au" placeholder="https://"></label><div class="btns"><button class="btn pri" type="submit">Прикрепить</button></div></form>');
+ $('fadd').onsubmit=e=>{e.preventDefault();const t=$('at').value.trim();let u=$('au').value.trim();if(!t)return;if(u&&!/^https?:\/\//i.test(u))u='https://'+u;(EXTRA[id]=EXTRA[id]||[]).push({t,u});LS.set('dc02-extra',EXTRA);$('dlg').close();route()}}
+
+/* confetti */
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const cols=['#4f46e5','#facc15','#16a34a','#ea580c','#0d9488','#db2777'];const P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*14,vy:-Math.random()*14-6,r:Math.random()*6+3,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*6}));
+ let f=0;const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()});if(++f<90)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)};step()}
+
+document.addEventListener('click',e=>{
+ const q=s=>e.target.closest(s);let t;
+ if(q('[data-close]')){$('dlg').close();return}
+ if(t=q('[data-st]')){const k=USER+'|'+t.dataset.st,v=t.dataset.s;STAT[k]=v;LS.set('dc02-status',STAT);if(v==='done')confetti();const y=scrollY;if($('dlg').open){openL(t.dataset.st)}route();scrollTo(0,y);return}
+ if(t=q('[data-mood]')){MOOD[dk(TODAY)]=+t.dataset.mood;LS.set('dc02-mood',MOOD);const y=scrollY;route();scrollTo(0,y);return}
+ if(t=q('[data-add]')){openAdd(t.dataset.add);return}
+ if(t=q('[data-cell]')){if(TEACH){const [si,id]=t.dataset.cell.split('|');const x=ALL.find(z=>z.id===id);if(canT(x.s))cellDlg(+si,id)}return}
+ if(t=q('[data-stu]')){if(TEACH)stuDlg(+t.dataset.stu);return}
+ if(t=q('[data-cp]')){$('ca').value=t.dataset.cp;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));if(t.dataset.cp==='n'&&$('cs'))$('cs').value='';return}
+ if(t=q('[data-qs]')){$('cs').value=t.dataset.qs;$('ca').value='p';document.querySelectorAll('[data-cp]').forEach(b=>b.classList.toggle('on',b.dataset.cp==='p'));return}
+ if(t=q('[data-lt]')){st.lt=t.dataset.lt;if($('dlg').open)openDlg('<h2 style="margin-top:.2rem">Вход</h2>'+loginForm(st.lt));else route();return}
+ if(t=q('[data-sm]')){st.sm=t.dataset.sm;route();return}
+ if(t=q('[data-dd]')){st.dd=+t.dataset.dd;route();return}
+ if(t=q('[data-tl]')){const x=ALL.find(z=>z.id===t.dataset.tl);if(x&&TEACH){st.ts=x.s;st.tl=x.id;if($('dlg').open)$('dlg').close();if(location.hash==='#teacher')route();else location.hash='teacher'}return}
+ if(t=q('[data-ea]')){const [si,v]=t.dataset.ea.split(':');setEdit(+si,st.tl,v,v==='n'?0:undefined);const y=scrollY;route();scrollTo(0,y);return}
+ if(t=q('[data-course]')){st.cs=t.dataset.course;st.cf='past';if($('dlg').open)$('dlg').close();if(location.hash==='#course')route();else location.hash='course';return}
+ if(t=q('[data-subj]')){st.subj=t.dataset.subj;location.hash='journal';return}
+ if(t=q('[data-cf]')){st.cf=t.dataset.cf;route();return}
+ if(t=q('[data-l]')){openL(t.dataset.l);return}
+ if(t=q('[data-act]')){const a=t.dataset.act;
+  if(a==='wp'){st.w--;st.dd=null;route()}if(a==='wn'){st.w++;st.dd=null;route()}if(a==='wt'){st.w=curWeek();st.dd=null;route()}
+  if(a==='login')openDlg('<h2 style="margin-top:.2rem">Вход</h2>'+loginForm());
+  if(a==='logout'){AUTH=null;LS.set('dc02-auth',null);applyAuth();location.hash='home'}
+  if(a==='allp'){PAST.find(z=>z.id===st.tl)&&STUD.forEach((s,i)=>{if(REC[i][st.tl].a==='n')setEdit(i,st.tl,'p',undefined)});route()}}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='wsel'){st.w=+t.value;st.dd=null;route()}if(t.id==='shl'){st.hl=t.value;route()}if(t.id==='tsel'){st.ts=t.value;st.tl='';route()}if(t.id==='tlsel'){st.tl=t.value;route()}if(t.dataset.es!==undefined){const v=t.value.trim();setEdit(+t.dataset.es,st.tl,undefined,v===''?null:+v);const y=scrollY;route();scrollTo(0,y)}if(t.id==='jsel'){st.subj=t.value;route()}});
+$('login').onclick=()=>{if(USER>=0)location.hash='me';else if(TEACH)location.hash='teacher';else if(PARENT>=0)location.hash='parent';else openDlg('<h2 style="margin-top:.2rem">Вход</h2>'+loginForm())};
+$('thm').onclick=()=>setTheme(curTheme()==='dark'?'light':'dark');
+$('fsm').onclick=()=>setFs(-1);$('fsp').onclick=()=>setFs(1);
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('thm').textContent=curTheme()==='dark'?'☀':'☾';setFs(0);
+window.addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+setInterval(()=>{const e=$('nowbar');if(e)e.outerHTML=nowBar()},30000);
+route();
+new MutationObserver(bindLogin).observe($('app'),{childList:true});bindLogin();
+}
+</script>
+</body>
+</html>
